@@ -318,7 +318,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <div class="grid" id="grid"></div>
     <div class="empty" id="emptyLibrary">
       <strong>No tracks yet — nice and quiet.</strong><br>
-      No approved tracks have been shared so far. Build a track in PolyTrack, export its code, and yours can be the first one in the library once it's approved.
+      No approved tracks have been shared so far. Build a track in PolyTrack, export its code, and yours can be the first one in the library.
       <br><a class="btn btn-lava" href="#submit" style="margin-top:16px">Add the first track</a>
     </div>
     <div class="empty" id="emptySearch"><strong style="font-size:18px">No tracks match that search.</strong><br>Try a different word, or clear the difficulty filter above.</div>
@@ -343,7 +343,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
   <!-- SUBMIT -->
   <section class="section" id="submit">
     <div class="submit-wrap">
-      <div><h3>Built a track?<br><span class="coral-word">Share it here.</span></h3><p style="margin-bottom:14px">Made something in the PolyTrack editor you're proud of? Add it here so other Dodgen students can try it. Submissions go to the <strong>shared library</strong> and start as <strong>pending — waiting for approval</strong>. Your track won't appear publicly until it's approved, then everyone visiting this page will see it. Keep your original code saved in PolyTrack too, just in case. Before a track is sent, the form runs a <strong>basic format check</strong> on the code: it must start with PolyTrack2, PolyTrack1, or v3, contain no spaces or line breaks, use only the characters PolyTrack codes use, and be long enough to hold a whole track. The same code also can't be submitted twice. That's a format check only — it can't test the code inside the game, so passing isn't a guarantee the code imports.</p><p style="font-size:13.5px">Tip: In PolyTrack, open your track → Export / Share → copy the code, then paste it in the form. Use your first name + grade only — no last names. You can also add a picture of your track — a screenshot works great. Pictures are uploaded with your submission and show on the card once it's approved.</p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="note-chip">✓ Friendly for class sharing</span><span class="note-chip">✓ Free for all players</span><span class="note-chip">✓ Shared after approval</span></div></div>
+      <div><h3>Built a track?<br><span class="coral-word">Share it here.</span></h3><p style="margin-bottom:14px">Made something in the PolyTrack editor you're proud of? Add it here so other Dodgen students can try it. Submissions go straight to the <strong>shared library</strong> and appear publicly right away for everyone visiting this page. Keep your original code saved in PolyTrack too, just in case. Before a track is sent, the form runs a <strong>basic format check</strong> on the code: it must start with PolyTrack2, PolyTrack1, or v3, contain no spaces or line breaks, use only the characters PolyTrack codes use, and be long enough to hold a whole track. The same code also can't be submitted twice. That's a format check only — it can't test the code inside the game, so passing isn't a guarantee the code imports.</p><p style="font-size:13.5px">Tip: In PolyTrack, open your track → Export / Share → copy the code, then paste it in the form. Use your first name + grade only — no last names. You can also add a picture of your track — a screenshot works great. Pictures are uploaded with your submission and show on the card.</p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="note-chip">✓ Friendly for class sharing</span><span class="note-chip">✓ Free for all players</span><span class="note-chip">✓ Shared right away</span></div></div>
       <form class="form" id="submitForm" novalidate>
         <div><label for="fTitle">Track name *</label><input id="fTitle" required placeholder="e.g. Panther Loop Deluxe" maxlength="48"></div>
         <div class="form-row"><div><label for="fAuthor">Your name + grade *</label><input id="fAuthor" required placeholder="e.g. Alex • 7th Grade" maxlength="32"></div><div><label for="fDiff">Difficulty</label><select id="fDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Expert</option><option>Impossible</option></select></div></div>
@@ -352,8 +352,8 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
         <div><label for="fCode">Paste your PolyTrack code *</label><textarea id="fCode" required placeholder="Paste the full export code from PolyTrack here…"></textarea></div>
         <div><label for="fPic">Picture of your track (optional)</label><input id="fPic" type="file" accept="image/*"><p class="diff-help">A screenshot of your track works great. Images only, up to 8 MB — big pictures are shrunk down automatically before they're saved.</p><div class="pic-preview" id="picPreview"><img id="picPreviewImg" alt="Preview of your track picture"><div class="pic-preview-bar"><span id="picPreviewName">Picture ready</span><button type="button" class="pic-remove" id="picRemove">Remove picture</button></div></div></div>
         <div class="error" id="submitError" role="alert"></div>
-        <button class="btn btn-lava" type="submit" id="submitBtn" style="width:100%">Submit my track for approval</button>
-        <div class="success" id="submitSuccess"><strong>Thanks — your track was submitted and is waiting for approval.</strong> It won't show in the public library until it's approved. That's also why you won't see it in the list above yet. The basic format check passed, but that's not a guarantee the code imports in PolyTrack.</div>
+        <button class="btn btn-lava" type="submit" id="submitBtn" style="width:100%">Submit my track</button>
+        <div class="success" id="submitSuccess"><strong>Thanks — your track was submitted and is now in the public library.</strong> Reload the page if you don't see it in the list above yet. The basic format check passed, but that's not a guarantee the code imports in PolyTrack.</div>
       </form>
     </div>
   </section>
@@ -366,9 +366,9 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
       <details><summary>What difficulty should I start with?</summary><div class="ans">Start with <strong>Easy</strong> tracks — wide turns and no traps. Move to Medium once you can finish without falling off, then try Hard and Expert for loops and tight turns.</div></details>
       <details><summary>Can I play on a school Chromebook?</summary><div class="ans">PolyTrack runs in the browser, so it works on most Chromebooks with a keyboard. Play only during times and places where games are allowed — free time, game club, or at home — and follow your school's acceptable-use rules.</div></details>
       <details><summary>Why isn't my code working?</summary><div class="ans">Almost always it's an incomplete copy. Re-tap Copy Code on the card (don't select the text by hand), make sure there are no extra spaces, and paste it into the latest version of PolyTrack. If it still fails, the track may have been made in an older version.</div></details>
-      <details><summary>Can I submit my own track?</summary><div class="ans">Yes — use the Submit form above. Build your track in PolyTrack's editor, export the code, and add your track name, first name + grade, and difficulty. You can attach a picture of your track too. The form first runs a basic format check on the code — right starting text (PolyTrack2, PolyTrack1, or v3), no spaces or line breaks, and long enough to be a whole track — and it rejects a code that's already in the library. Passing the check isn't a guarantee the code imports in the game. If it passes, your track is sent to the shared library as <strong>pending</strong> and only appears publicly after it's approved.</div></details>
+      <details><summary>Can I submit my own track?</summary><div class="ans">Yes — use the Submit form above. Build your track in PolyTrack's editor, export the code, and add your track name, first name + grade, and difficulty. You can attach a picture of your track too. The form first runs a basic format check on the code — right starting text (PolyTrack2, PolyTrack1, or v3), no spaces or line breaks, and long enough to be a whole track — and it rejects a code that's already in the library. Passing the check isn't a guarantee the code imports in the game. If it passes, your track is sent to the shared library and appears publicly right away.</div></details>
       <details><summary>What if a code doesn't work?</summary><div class="ans">Tap the <strong>⚑ flag button</strong> on the track's card to report it as broken. The report is sent to the shared library so it can be checked, and the card stays marked on this browser. The track's creator (or a teacher) can re-export a fresh code from PolyTrack and submit it again.</div></details>
-      <details><summary>Where are submitted tracks saved?</summary><div class="ans">In the shared library, so approved tracks are visible to everyone who opens this page — not just on your device. New submissions start as pending and stay hidden until they're approved. Pictures you attach are uploaded with your submission and shown on the card once it's approved. Your likes and broken-code reports on this browser are remembered on this device so cards stay marked for you. Keep your original codes saved in PolyTrack too, just in case.</div></details>
+      <details><summary>Where are submitted tracks saved?</summary><div class="ans">In the shared library, so tracks are visible to everyone who opens this page — not just on your device. New submissions appear right away. Pictures you attach are uploaded with your submission and shown on the card. Your likes and broken-code reports on this browser are remembered on this device so cards stay marked for you. Keep your original codes saved in PolyTrack too, just in case.</div></details>
       <details><summary>Who made this site?</summary><div class="ans"><strong>Dodgen PolyTrack Codes</strong> was made by <strong>Frosted Lava</strong> as a friendly place for Dodgen students to share PolyTrack tracks. The game itself is by Kodub at kodub.com — this page just collects tracks in one spot so racers don't have to pass codes around on paper.</div></details>
     </div>
   </section>
@@ -607,7 +607,7 @@ document.getElementById('fPic').addEventListener('change',function(e){
       document.getElementById('picPreviewImg').src=dataUrl;
       document.getElementById('picPreviewName').textContent=file.name+' — ready ('+cw+'×'+ch+', shrunk to fit)';
       document.getElementById('picPreview').classList.add('show');
-      showToast('Picture added — it will show on your track card once approved.');
+      showToast('Picture added — it will show on your track card.');
     };
     img.src=reader.result;
   };
@@ -666,7 +666,7 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
       return null;
     })
     .then(function(imagePath){
-      var payload={title:title,author:author,code:code,difficulty:difficulty,category:category,description:'',image_path:imagePath,status:'pending',likes:0,copies:0,reports:0};
+      var payload={title:title,author:author,code:code,difficulty:difficulty,category:category,description:'',image_path:imagePath,status:'approved',likes:0,copies:0,reports:0};
       return fetch(SUPABASE_URL+'/rest/v1/tracks', {
         method:'POST',
         headers: sbHeaders({'Content-Type':'application/json','Prefer':'return=minimal'}),
@@ -686,13 +686,13 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
         if(result.status===409) isDupe=true;
         if(result.body && (result.body.code==='23505' || (result.body.message && result.body.message.indexOf('duplicate')!==-1) || (result.body.message && result.body.message.indexOf('tracks_code')!==-1))) isDupe=true;
         if(result.raw && result.raw.indexOf('23505')!==-1) isDupe=true;
-        if(isDupe){ reject('That exact code is already in the library — the same track can\u2019t be submitted twice. It may already be approved or waiting for approval. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
+        if(isDupe){ reject('That exact code is already in the library — the same track can\u2019t be submitted twice. It may already be in the library. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
         if(result.body && result.body.message){ reject('Your track wasn\u2019t submitted. '+result.body.message+' Check your code and try again. If this keeps happening, try again in a little while.'); return; }
         reject('Your track wasn\u2019t submitted — the shared library couldn\u2019t be reached (error '+result.status+'). Check your connection and try again.');
         return;
       }
       okBox.classList.add('show');
-      showToast('Submitted! Your track is waiting for approval.');
+      showToast('Submitted! Your track is now in the library.');
       form.reset(); clearPicture(); document.getElementById('fDiff').value='Medium'; document.getElementById('fCat').value='Speed';
       okBox.scrollIntoView({behavior:'smooth',block:'center'});
     })
