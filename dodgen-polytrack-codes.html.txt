@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Dodgen PolyTrack Codes</title>
+<style>
+:root{
+  --deep:#2e1a47;
+  --frost:#0a9e97; --frost-bright:#14c8c0; --frost-soft:#d6f5f3; --frost-deep:#077a76;
+  --coral:#d81b8c; --coral-deep:#b01e73; --coral-bright:#f06bb0;
+  --bg:#efeaf6; --surface:#ffffff; --surface2:#e9e3f3; --ink:#241b33; --muted:#6b6480; --line:#ddd4ec;
+  --hero-bg:linear-gradient(118deg,#e3d9f7 0%,#d9f4f2 52%,#fcddef 100%);
+  --panel-bg:linear-gradient(120deg,#e7ddf8 0%,#e2f5f3 55%,#fbe3f2 100%);
+  --ok-bg:#d9f2ef; --ok-line:#a8ded8; --ok-ink:#0a5f58;
+  --easy:#0a7d74; --easy-bg:#d9f2ef; --med:#6d3fc4; --med-bg:#ece5fb; --hard:#c2187a; --hard-bg:#fbe0ef; --expert:#4c2a9e; --expert-bg:#e6def8; --imp:#232038; --imp-bg:#e3e1ee;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --deep:#7b5cc9; --bg:#0d0b1e; --surface:#1a1730; --surface2:#252040; --ink:#f0ecfa; --muted:#a9a3c2; --line:#332d52;
+  --frost:#2dd4cf; --frost-bright:#5eead4; --frost-soft:#0f2f33; --frost-deep:#99f6f0;
+  --coral:#f472b6; --coral-deep:#f9a8d4; --coral-bright:#f06bb0;
+  --hero-bg:linear-gradient(118deg,#241445 0%,#14102b 52%,#33102e 100%);
+  --panel-bg:linear-gradient(120deg,#251650 0%,#181430 55%,#33122f 100%);
+  --ok-bg:#0f3330; --ok-line:#1f5c56; --ok-ink:#a7ece6;
+  --easy-bg:#0f3330; --med-bg:#2c1e52; --hard-bg:#3d1030; --expert-bg:#2c1e52; --imp-bg:#232038; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,[role="button"],select,input,textarea{font:inherit}
+button,select{ min-height:44px }
+
+/* NAV */
+.topbar{position:sticky;top:0;z-index:30;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:40px;height:40px;background:linear-gradient(135deg,#2dd4cf,#d81b8c);display:grid;place-items:center;border-radius:12px;flex:none}
+.logo-text{line-height:1.15}
+.logo-text strong{font-size:17px;font-weight:800;display:block}
+.logo-text span{font-size:12px;color:var(--muted);font-weight:600}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;color:var(--muted)}
+.nav a:hover{background:var(--surface2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 18px;min-height:44px;font-weight:800;font-size:14px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-frost{background:var(--frost);color:#fff;border-color:var(--frost)}
+.btn-frost:hover{background:var(--frost-deep)}
+@media(prefers-color-scheme:dark){.btn-frost:hover{background:var(--frost-bright);color:#062e2b}}
+.btn-lava{background:var(--coral);color:#fff;border-color:transparent}
+.btn-lava:hover{background:var(--coral-deep)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-outline:hover{background:var(--surface)}
+.btn-basalt{background:var(--deep);color:#fff}
+.btn-white{background:var(--surface2);color:var(--ink)}
+@media(max-width:700px){ .nav a:not(:last-child){display:none} .logo-text span{display:none} .logo-text strong{font-size:15px} }
+
+/* HERO */
+.hero{background:var(--hero-bg);color:var(--ink);overflow:hidden;position:relative}
+.hero-inner{max-width:1180px;margin:0 auto;padding:48px 20px 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start}
+@media(max-width:860px){.hero-inner{padding-top:34px;grid-template-columns:1fr}}
+.hero-links{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 8px 28px rgba(36,20,70,.08)}
+.hero-links h2{font-size:19px;margin:0 0 6px;font-weight:900;line-height:1.2}
+.hero-links>p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
+.hero-link{display:flex;align-items:center;gap:12px;text-decoration:none;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+.hero-link+.hero-link{margin-top:10px}
+.hero-link:hover{border-color:var(--frost-bright);background:var(--surface2)}
+.hero-link-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:18px;color:#fff}
+.hero-link-icon.game{background:var(--frost)}
+.hero-link-icon.mod1{background:var(--coral)}
+.hero-link-icon.mod2{background:var(--med)}
+.hero-link-text{flex:1;min-width:0}
+.hero-link-text strong{display:block;font-size:15px;line-height:1.25}
+.hero-link-text span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+.hero-link-tag{font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.hero-link-tag.mod{background:var(--hard-bg);color:var(--hard)}
+.hero-link-arrow{color:var(--muted);font-weight:800;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.eyebrow i{width:7px;height:7px;background:var(--coral-bright);border-radius:50%;display:block}
+.hero h1{font-size:clamp(38px,5.5vw,58px);line-height:1.08;letter-spacing:-.01em;margin:18px 0 14px;font-weight:900}
+.hero h1 .frost-word{color:var(--frost)}
+.hero h1 .coral-word{color:var(--coral)}
+.hero p.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:560px;margin:0}
+.hero p.lead strong{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stats{display:flex;gap:0;margin-top:30px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);max-width:560px}
+.stat{flex:1;padding:14px 16px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-size:22px;display:block;line-height:1.1;font-weight:900}
+.stat b.small{font-size:16px;padding-top:3px}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+
+/* LAYOUT */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.section{padding:44px 0 8px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.section-head h2{font-size:30px;line-height:1.1;margin:0;font-weight:900}
+.section-head p{color:var(--muted);margin:6px 0 0;max-width:560px;line-height:1.55}
+
+/* CONTROLS */
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 16px rgba(36,20,70,.06)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);padding:0 14px 0 42px;font-size:15px;color:var(--ink)}
+.search::before{content:"⌕";position:absolute;left:14px;top:50%;translate:0 -50%;font-size:22px;color:var(--muted)}
+.search-row select{height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);padding:0 12px;font-weight:600;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:7px}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:block}
+.dot-easy{background:#14c8c0}.dot-med{background:#8b5cf6}.dot-hard{background:#ec4899}.dot-expert{background:#6d28d9}.dot-imp{background:#3a3558}
+.chip.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+.result-meta{font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--frost-bright);box-shadow:0 8px 24px rgba(36,20,70,.10)}
+.card-art{height:132px;position:relative;overflow:hidden}
+.card-art svg{width:100%;height:100%;display:block}
+.card-art img.photo{width:100%;height:100%;object-fit:cover;display:block}
+.diff-legend{font-size:12.5px;color:var(--muted);line-height:1.6;margin:12px 2px 0}
+.diff-legend b{color:var(--ink)}
+.card-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start}
+.badge{font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px}
+.b-easy{background:var(--easy-bg);color:var(--easy)} .b-med{background:var(--med-bg);color:var(--med)} .b-hard{background:var(--hard-bg);color:var(--hard)} .b-expert{background:var(--expert-bg);color:var(--expert)} .b-imp{background:var(--imp-bg);color:var(--imp)}
+.b-cat{background:rgba(30,16,54,.85);color:#fff;backdrop-filter:blur(4px)}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{font-size:19px;line-height:1.15;margin:0;font-weight:800}
+.meta{font-size:13.5px;color:var(--muted);line-height:1.5}
+.meta strong{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:700;background:var(--surface2);border:1px solid var(--line);padding:5px 8px;border-radius:999px;color:var(--muted)}
+.card-foot{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.copies{font-size:12px;font-weight:700;color:var(--muted)}
+.copies b{color:var(--ink);font-size:14px}
+.actions{display:flex;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:18px;color:var(--ink)}
+.icon-btn.liked{background:#fdf0f7;border-color:#f5c6e0;color:#b01e73}
+.icon-btn.reported{background:#fbe0ef;border-color:#f0a8cf;color:#8f1259}
+@media (prefers-color-scheme: dark){.icon-btn.reported{background:#3d1030;border-color:#7a2050;color:#fbcfe8}}
+.diff-help{font-size:12.5px;color:var(--muted);line-height:1.6;margin:2px 0 0}
+.diff-help b{color:var(--ink)}
+.pic-preview{display:none;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.pic-preview.show{display:block}
+.pic-preview img{width:100%;max-height:180px;object-fit:cover;display:block}
+.pic-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.pic-remove{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 12px;min-height:32px;font-weight:700;font-size:12.5px;cursor:pointer}
+input[type="file"]{padding:10px 12px}
+.copy-btn{background:var(--frost);color:#fff;border:none;padding:0 16px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.copy-btn:hover{background:var(--frost-deep)}
+.copy-btn.copied{background:#7c3aed}
+.empty{display:none;text-align:center;padding:44px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted);line-height:1.65}
+.empty.show{display:block}
+.empty strong{font-size:19px;color:var(--ink);font-weight:800}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.how{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.how{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius);padding:20px}
+.step n{font-size:30px;font-weight:900;color:var(--frost);line-height:1;display:block}
+.step:nth-child(even) n{color:var(--coral)}
+.step h4{margin:10px 0 6px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.info-grid{grid-template-columns:1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.info-card h3{font-size:20px;margin:0 0 8px;font-weight:800}
+.info-card p{color:var(--muted);line-height:1.65;margin:0;font-size:15px}
+.info-card ul{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.7;font-size:14px}
+
+/* SUBMIT */
+.submit-wrap{background:var(--panel-bg);border:1px solid var(--line);border-radius:24px;padding:26px;color:var(--ink);display:grid;grid-template-columns:1fr 1.1fr;gap:26px}
+@media(max-width:820px){.submit-wrap{grid-template-columns:1fr}}
+.submit-wrap h3{font-size:27px;line-height:1.15;margin:0 0 10px;font-weight:900}
+.submit-wrap h3 .coral-word{color:var(--coral)}
+.submit-wrap p{color:var(--muted);line-height:1.65;margin:0}
+.note-chip{background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.form{display:grid;gap:10px}
+.form label{font-size:13px;font-weight:700;color:var(--muted)}
+.form input,.form select,.form textarea{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 14px;min-height:48px}
+.form textarea{min-height:74px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px}
+.form input::placeholder,.form textarea::placeholder{color:var(--muted)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.form-row{grid-template-columns:1fr}}
+.success{display:none;background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-ink);padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55}
+.success.show{display:block}
+.error{display:none;background:#fbe0ef;border:1px solid #f0a8cf;color:#8f1259;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55}
+.error.show{display:block}
+@media (prefers-color-scheme: dark){.error{background:#3d1030;border-color:#7a2050;color:#fbcfe8}}
+.conn-note{display:none;background:#fff8db;border:1px solid #e6cf7a;color:#5c4d0a;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;margin:0 0 14px}
+.conn-note.show{display:block}
+@media (prefers-color-scheme: dark){.conn-note{background:#2e2a12;border-color:#6b5e1f;color:#f5e7a1}}
+.loading-note{font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:52px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--muted)}
+.faq details[open ] summary::after{content:"−"}
+.faq .ans{padding:0 20px 18px;color:var(--muted);line-height:1.65;font-size:15px;max-width:760px}
+
+footer{margin-top:48px;background:#1c1233;color:#cdc6e6;padding:30px 0 38px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer strong{color:#fff;font-weight:800;font-size:16px}
+footer a{color:#5eead4;text-decoration:none;font-weight:600}
+footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
+.credit{display:inline-block;margin-top:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#2e1a47;color:#fff;padding:12px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 10px 30px rgba(13,8,30,.35);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(13,8,30,.65);display:none;place-items:center;padding:16px;z-index:60}
+.modal.open{display:grid}
+.modal-box{background:var(--surface);border-radius:var(--radius);max-width:560px;width:100%;padding:22px}
+.modal-box h3{margin:0 0 6px;font-size:22px;font-weight:800}
+.modal-box code{display:block;background:#1c1233;color:#d9f7f4;padding:14px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;line-height:1.6;word-break:break-all;max-height:180px;overflow:auto}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M7 27 C13 11, 21 31, 29 9" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="7" cy="27" r="3.4" fill="#fff"/><rect x="25.5" y="5.5" width="7" height="7" fill="#fff"/><rect x="25.5" y="5.5" width="3.5" height="3.5" fill="#4c1d95"/><rect x="29" y="9" width="3.5" height="3.5" fill="#4c1d95"/></svg></span>
+      <span class="logo-text"><strong>Dodgen PolyTrack Codes</strong><span>Track sharing library</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#tracks">Tracks</a>
+      <a href="#how">How to Import</a>
+      <a href="#submit">Submit</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-frost" href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener" style="min-height:40px">Play PolyTrack</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow"><i></i> Dodgen PolyTrack Codes · Track sharing library</span>
+      <h1><span class="frost-word">PolyTrack</span> <span class="coral-word">Codes</span></h1>
+      <p class="lead">A calm little corner for Dodgen racers to share PolyTrack tracks, <strong>made by Frosted Lava</strong>. Find a track you like, copy its code, paste it into the game, and enjoy the drive.</p>
+      <div class="hero-ctas">
+        <a href="#tracks" class="btn btn-frost">Browse tracks</a>
+        <a href="#submit" class="btn btn-outline">Share a track</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statTracks">0</b><span>Tracks in the library</span></div>
+        <div class="stat"><b class="small">Frosted Lava</b><span>Made by</span></div>
+        <div class="stat"><b class="small">Kodub</b><span>Game by</span></div>
+      </div>
+    </div>
+    <aside class="hero-links" aria-label="Game and mod links">
+      <h2>Play &amp; mods</h2>
+      <p>Jump straight to the game, or try the community mods racers use.</p>
+      <a class="hero-link" href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener noreferrer">
+        <span class="hero-link-icon game" aria-hidden="true">▶</span>
+        <span class="hero-link-text"><strong>Kodub PolyTrack</strong><span>The game itself — play in your browser</span></span>
+        <span class="hero-link-tag">Game</span>
+        <span class="hero-link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="hero-link" href="https://cwctrack.cwcinc.dev/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-link-icon mod1" aria-hidden="true">◈</span>
+        <span class="hero-link-text"><strong>CWCTrack</strong><span>Track tools and extras by CWC</span></span>
+        <span class="hero-link-tag mod">Mod</span>
+        <span class="hero-link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="hero-link" href="https://chauffeur.cwcinc.dev/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-link-icon mod2" aria-hidden="true">◎</span>
+        <span class="hero-link-text"><strong>Chauffeur</strong><span>AI driver mod by CWC</span></span>
+        <span class="hero-link-tag mod">Mod</span>
+        <span class="hero-link-arrow" aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- TRACKS -->
+  <section class="section" id="tracks">
+    <div class="section-head">
+      <div><h2>Track library</h2><p>Tracks shared by Dodgen students, ready to copy into PolyTrack. Search by name, creator, or tag — or filter by how tricky they are.</p></div>
+      <a href="#how" style="font-weight:700;font-size:14px">New here? See how importing works →</a>
+    </div>
+
+    <div class="controls">
+      <div class="search-row">
+        <div class="search"><input id="searchInput" type="search" placeholder="Search tracks, creators, or tags… e.g. loops, stunt, easy" aria-label="Search tracks"></div>
+        <select id="sortSelect" aria-label="Sort tracks">
+          <option value="copies">Sort: Most Copied</option>
+          <option value="newest">Sort: Newest First</option>
+          <option value="az">Sort: A – Z</option>
+          <option value="easiest">Sort: Easiest First</option>
+          <option value="hardest">Sort: Hardest First</option>
+        </select>
+        <select id="catSelect" aria-label="Filter by category">
+          <option value="all">All Categories</option><option>Beginner</option><option>Speed</option><option>Technical</option><option>Stunt</option><option>Endurance</option>
+        </select>
+      </div>
+      <div class="chips" id="diffChips" role="group" aria-label="Difficulty filter">
+        <button class="chip active" data-diff="all">All Difficulties</button>
+        <button class="chip" data-diff="Easy"><span class="dot dot-easy"></span>Easy</button>
+        <button class="chip" data-diff="Medium"><span class="dot dot-med"></span>Medium</button>
+        <button class="chip" data-diff="Hard"><span class="dot dot-hard"></span>Hard</button>
+        <button class="chip" data-diff="Expert"><span class="dot dot-expert"></span>Expert</button>
+        <button class="chip" data-diff="Impossible"><span class="dot dot-imp"></span>Impossible</button>
+      </div>
+      <p class="diff-legend"><b>Easy</b> — gentle, finish on your first laps · <b>Medium</b> — some tight turns and small jumps · <b>Hard</b> — loops, big jumps, easy to fall off · <b>Expert</b> — precision driving, expect restarts · <b>Impossible</b> — barely finishable, bragging rights only</p>
+    </div>
+    <div class="conn-note" id="connNote" role="status"></div>
+    <p class="result-meta" id="resultMeta">Loading tracks from the shared library…</p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyLibrary">
+      <strong>No tracks yet — nice and quiet.</strong><br>
+      No approved tracks have been shared so far. Build a track in PolyTrack, export its code, and yours can be the first one in the library once it's approved.
+      <br><a class="btn btn-lava" href="#submit" style="margin-top:16px">Add the first track</a>
+    </div>
+    <div class="empty" id="emptySearch"><strong style="font-size:18px">No tracks match that search.</strong><br>Try a different word, or clear the difficulty filter above.</div>
+  </section>
+
+  <!-- HOW -->
+  <section class="section" id="how">
+    <div class="section-head"><div><h2>How to use a code</h2><p>From this page to a lap in the game — four easy steps.</p></div></div>
+    <div class="how">
+      <div class="step"><n>01</n><h4>Find a track</h4><p>Browse above and pick one that matches your level. Start with Easy or Medium if you're new.</p></div>
+      <div class="step"><n>02</n><h4>Copy the code</h4><p>Tap <strong>Copy Code</strong> on any card. The full code goes to your clipboard — no need to select it by hand.</p></div>
+      <div class="step"><n>03</n><h4>Open PolyTrack</h4><p>Go to <a href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener" style="color:var(--frost)">kodub.com/apps/polytrack</a> and open the track editor / Import.</p></div>
+      <div class="step"><n>04</n><h4>Paste &amp; drive</h4><p>Paste the code, press Enter, and the track builds itself. Cruise it once to learn the turns, then chase a faster time.</p></div>
+    </div>
+    <div style="height:16px"></div>
+    <div class="info-grid">
+      <article class="info-card"><h3>What is PolyTrack?</h3><p>PolyTrack is a free, browser-based 3D racing game by Kodub with low-poly graphics and physics-based driving. The best part is the editor — anyone can build a track with loops, jumps, and checkpoints, export a code, and share it. That's exactly what this library is for.</p><ul><li>Plays in the browser — nothing to install</li><li>Best on a Chromebook / laptop with a keyboard</li><li>Only play where games are allowed at school</li></ul></article>
+      <article class="info-card"><h3>What is a track code?</h3><p>A track code is one long text string that contains the whole track — layout, obstacles, checkpoints, and decorations. Copy it from here, paste it in the game, and you get an exact copy of that track.</p><ul><li>Codes only contain track data — they can't run anything else</li><li>Copy the <em>entire</em> code, with no extra spaces at the start</li><li>If a code fails, re-copy it and try again in the latest version</li></ul></article>
+    </div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section class="section" id="submit">
+    <div class="submit-wrap">
+      <div><h3>Built a track?<br><span class="coral-word">Share it here.</span></h3><p style="margin-bottom:14px">Made something in the PolyTrack editor you're proud of? Add it here so other Dodgen students can try it. Submissions go to the <strong>shared library</strong> and start as <strong>pending — waiting for approval</strong>. Your track won't appear publicly until it's approved, then everyone visiting this page will see it. Keep your original code saved in PolyTrack too, just in case. Before a track is sent, the form runs a <strong>basic format check</strong> on the code: it must start with PolyTrack2, PolyTrack1, or v3, contain no spaces or line breaks, use only the characters PolyTrack codes use, and be long enough to hold a whole track. The same code also can't be submitted twice. That's a format check only — it can't test the code inside the game, so passing isn't a guarantee the code imports.</p><p style="font-size:13.5px">Tip: In PolyTrack, open your track → Export / Share → copy the code, then paste it in the form. Use your first name + grade only — no last names. You can also add a picture of your track — a screenshot works great. Pictures are uploaded with your submission and show on the card once it's approved.</p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="note-chip">✓ Friendly for class sharing</span><span class="note-chip">✓ Free for all players</span><span class="note-chip">✓ Shared after approval</span></div></div>
+      <form class="form" id="submitForm" novalidate>
+        <div><label for="fTitle">Track name *</label><input id="fTitle" required placeholder="e.g. Panther Loop Deluxe" maxlength="48"></div>
+        <div class="form-row"><div><label for="fAuthor">Your name + grade *</label><input id="fAuthor" required placeholder="e.g. Alex • 7th Grade" maxlength="32"></div><div><label for="fDiff">Difficulty</label><select id="fDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Expert</option><option>Impossible</option></select></div></div>
+        <p class="diff-help"><b>Easy</b> — gentle, finish on your first laps · <b>Medium</b> — some tight turns and small jumps · <b>Hard</b> — loops, big jumps, easy to fall off · <b>Expert</b> — precision driving, expect restarts · <b>Impossible</b> — barely finishable, bragging rights only</p>
+        <div><label for="fCat">Category</label><select id="fCat"><option>Beginner</option><option selected>Speed</option><option>Technical</option><option>Stunt</option><option>Endurance</option></select></div>
+        <div><label for="fCode">Paste your PolyTrack code *</label><textarea id="fCode" required placeholder="Paste the full export code from PolyTrack here…"></textarea></div>
+        <div><label for="fPic">Picture of your track (optional)</label><input id="fPic" type="file" accept="image/*"><p class="diff-help">A screenshot of your track works great. Images only, up to 8 MB — big pictures are shrunk down automatically before they're saved.</p><div class="pic-preview" id="picPreview"><img id="picPreviewImg" alt="Preview of your track picture"><div class="pic-preview-bar"><span id="picPreviewName">Picture ready</span><button type="button" class="pic-remove" id="picRemove">Remove picture</button></div></div></div>
+        <div class="error" id="submitError" role="alert"></div>
+        <button class="btn btn-lava" type="submit" id="submitBtn" style="width:100%">Submit my track for approval</button>
+        <div class="success" id="submitSuccess"><strong>Thanks — your track was submitted and is waiting for approval.</strong> It won't show in the public library until it's approved. That's also why you won't see it in the list above yet. The basic format check passed, but that's not a guarantee the code imports in PolyTrack.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-bottom:12px">
+    <div class="section-head"><div><h2>Questions</h2><p>Quick answers for players and teachers.</p></div></div>
+    <div class="faq">
+      <details open><summary>How do I use a PolyTrack code?</summary><div class="ans">Find a track above and click <strong>Copy Code</strong>. Open PolyTrack, go to the editor / Import screen, paste the code, and press Enter. The track loads right away.</div></details>
+      <details><summary>What difficulty should I start with?</summary><div class="ans">Start with <strong>Easy</strong> tracks — wide turns and no traps. Move to Medium once you can finish without falling off, then try Hard and Expert for loops and tight turns.</div></details>
+      <details><summary>Can I play on a school Chromebook?</summary><div class="ans">PolyTrack runs in the browser, so it works on most Chromebooks with a keyboard. Play only during times and places where games are allowed — free time, game club, or at home — and follow your school's acceptable-use rules.</div></details>
+      <details><summary>Why isn't my code working?</summary><div class="ans">Almost always it's an incomplete copy. Re-tap Copy Code on the card (don't select the text by hand), make sure there are no extra spaces, and paste it into the latest version of PolyTrack. If it still fails, the track may have been made in an older version.</div></details>
+      <details><summary>Can I submit my own track?</summary><div class="ans">Yes — use the Submit form above. Build your track in PolyTrack's editor, export the code, and add your track name, first name + grade, and difficulty. You can attach a picture of your track too. The form first runs a basic format check on the code — right starting text (PolyTrack2, PolyTrack1, or v3), no spaces or line breaks, and long enough to be a whole track — and it rejects a code that's already in the library. Passing the check isn't a guarantee the code imports in the game. If it passes, your track is sent to the shared library as <strong>pending</strong> and only appears publicly after it's approved.</div></details>
+      <details><summary>What if a code doesn't work?</summary><div class="ans">Tap the <strong>⚑ flag button</strong> on the track's card to report it as broken. The report is sent to the shared library so it can be checked, and the card stays marked on this browser. The track's creator (or a teacher) can re-export a fresh code from PolyTrack and submit it again.</div></details>
+      <details><summary>Where are submitted tracks saved?</summary><div class="ans">In the shared library, so approved tracks are visible to everyone who opens this page — not just on your device. New submissions start as pending and stay hidden until they're approved. Pictures you attach are uploaded with your submission and shown on the card once it's approved. Your likes and broken-code reports on this browser are remembered on this device so cards stay marked for you. Keep your original codes saved in PolyTrack too, just in case.</div></details>
+      <details><summary>Who made this site?</summary><div class="ans"><strong>Dodgen PolyTrack Codes</strong> was made by <strong>Frosted Lava</strong> as a friendly place for Dodgen students to share PolyTrack tracks. The game itself is by Kodub at kodub.com — this page just collects tracks in one spot so racers don't have to pass codes around on paper.</div></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Dodgen PolyTrack Codes</strong><p>A Dodgen student track-sharing library — racers racing each other's tracks. Game by Kodub. Not affiliated with Kodub.</p><span class="credit">Made by Frosted Lava</span></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px"><a href="#tracks">Tracks</a><a href="#how">How to Import</a><a href="#submit">Submit a Track</a><a href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener">Play PolyTrack ↗</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Track code">
+  <div class="modal-box"><h3 id="modalTitle"></h3><p style="color:var(--muted);margin:0 0 12px;font-size:14px" id="modalMeta"></p><code id="modalCode"></code><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-basalt" id="modalCopy" style="flex:1">Copy Full Code</button><button class="btn" id="modalClose" style="border:1.5px solid var(--line);background:var(--surface);color:var(--ink)">Close</button></div></div>
+</div>
+
+<script>
+var SUPABASE_URL='https://bzgnshkbroycgpkbqlxr.supabase.co';
+var SUPABASE_KEY='sb_publishable_uNrplOgyNDJIvvGyZByGVw_9_TlupYT';
+var STORE_KEY='dodgen-polytrack-codes-v2-local';
+var storageOK=true;
+var TRACKS=[];
+var liked={};
+var reported={};
+var supabaseOK=false;
+var isLoadingTracks=true;
+function sbHeaders(extra){
+  var h={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
+  if(extra){ for(var k in extra) h[k]=extra[k]; }
+  return h;
+}
+function publicImageUrl(path){
+  if(!path) return '';
+  if(path.indexOf('http://')===0||path.indexOf('https://')===0) return path;
+  return SUPABASE_URL+'/storage/v1/object/public/track-images/'+path.split('/').map(function(p){return encodeURIComponent(p)}).join('/');
+}
+function loadState(){
+  try{
+    var raw=window.localStorage.getItem(STORE_KEY);
+    if(!raw){
+      // migrate liked/reported from v1 if present, but not local tracks (library is now shared)
+      var oldRaw=window.localStorage.getItem('dodgen-polytrack-codes-v1');
+      if(oldRaw){ var oldData=JSON.parse(oldRaw); if(oldData && oldData.liked) liked=oldData.liked; if(oldData && oldData.reported) reported=oldData.reported; }
+      return;
+    }
+    var data=JSON.parse(raw);
+    if(data && data.liked) liked=data.liked;
+    if(data && data.reported) reported=data.reported;
+  }catch(e){ storageOK=false; }
+}
+function saveState(){
+  if(!storageOK) return;
+  try{
+    window.localStorage.setItem(STORE_KEY, JSON.stringify({liked:liked, reported:reported}));
+  }catch(e){
+    storageOK=false;
+  }
+}
+// Backwards-compat alias used elsewhere in older code paths
+function saveLocalState(){ saveState(); }
+loadState();
+function mapRowToTrack(row){
+  var imgUrl=row.image_path?publicImageUrl(row.image_path):'';
+  var tags=[];
+  if(row.category) tags.push(String(row.category).toLowerCase());
+  if(row.difficulty) tags.push(String(row.difficulty).toLowerCase());
+  tags.push('shared');
+  return {
+    id: row.id,
+    supabaseId: row.id,
+    title: row.title||'Untitled track',
+    author: row.author||'Unknown',
+    diff: row.difficulty||'Medium',
+    cat: row.category||'Speed',
+    time: '—',
+    copies: typeof row.copies==='number'?row.copies:0,
+    likes: typeof row.likes==='number'?row.likes:0,
+    reports: typeof row.reports==='number'?row.reports:0,
+    date: row.created_at?String(row.created_at).slice(0,10):'',
+    tags: tags,
+    desc: row.description?row.description:'Shared track — give it a try!',
+    code: row.code||'',
+    img: imgUrl,
+    image_path: row.image_path||null
+  };
+}
+function showConnNote(msg){
+  var el=document.getElementById('connNote');
+  if(!el) return;
+  if(msg){ el.textContent=msg; el.classList.add('show'); } else { el.textContent=''; el.classList.remove('show'); }
+}
+function loadTracks(){
+  isLoadingTracks=true;
+  var meta=document.getElementById('resultMeta');
+  if(meta) meta.textContent='Loading tracks from the shared library…';
+  return fetch(SUPABASE_URL+'/rest/v1/tracks?select=id,title,author,code,difficulty,category,description,image_path,status,likes,copies,reports,created_at&status=eq.approved&order=created_at.desc', {headers: sbHeaders()})
+    .then(function(res){
+      if(!res.ok) throw new Error('Supabase returned '+res.status);
+      return res.json();
+    })
+    .then(function(rows){
+      supabaseOK=true;
+      isLoadingTracks=false;
+      showConnNote('');
+      TRACKS=(rows||[]).map(mapRowToTrack);
+      render();
+    })
+    .catch(function(err){
+      supabaseOK=false;
+      isLoadingTracks=false;
+      TRACKS=[];
+      showConnNote('Couldn\u2019t reach the shared track library right now. Check your connection and refresh the page to try again. Tracks already approved are safely stored — this is just a loading hiccup.');
+      render();
+      if(window.console && console.warn) console.warn('Supabase load failed', err);
+    });
+}
+function callRpc(rpcName, trackId){
+  return fetch(SUPABASE_URL+'/rest/v1/rpc/'+rpcName, {
+    method:'POST',
+    headers: sbHeaders({'Content-Type':'application/json'}),
+    body: JSON.stringify({p_track_id: trackId})
+  }).then(function(res){
+    if(!res.ok) throw new Error('RPC '+rpcName+' failed '+res.status);
+    return res.json().catch(function(){return null});
+  });
+}
+var state={diff:'all',cat:'all',q:'',sort:'copies'};
+var diffRank={Easy:1,Medium:2,Hard:3,Expert:4,Impossible:5};
+var diffClass={Easy:'b-easy',Medium:'b-med',Hard:'b-hard',Expert:'b-expert',Impossible:'b-imp'};
+function idNum(t){
+  if(typeof t.id==='number') return t.id;
+  var s=String(t.id||t.title||'0'); var h=0; for(var i=0;i<s.length;i++){ h=((h*31)+s.charCodeAt(i))|0; } return Math.abs(h);
+}
+function artSVG(t){
+  var n=idNum(t);
+  var flip=(n%2===0);
+  return '<svg viewBox="0 0 400 132" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="132" fill="#2e1a47"/>'
+  +'<polygon points="18,0 44,0 30,34" fill="#a5f3f0" opacity=".8"/><polygon points="330,0 360,0 342,40" fill="#a5f3f0" opacity=".6"/>'
+  +'<path d="M0 108 C70 92, 140 122, 215 104 S 345 92, 400 110 L400 132 L0 132 Z" fill="#e754a8" opacity=".85"/>'
+  +'<path d="M-10 '+(64+(n%3)*12)+' C 80 '+(18+(n*7)%46)+', 170 '+(106-(n*5)%36)+', 250 '+(42+(n*11)%46)+' S 370 26, 415 64" fill="none" stroke="'+(flip?'#2dd4cf':'#f472b6')+'" stroke-width="15" stroke-linecap="round"/>'
+  +'<path d="M-10 '+(64+(n%3)*12)+' C 80 '+(18+(n*7)%46)+', 170 '+(106-(n*5)%36)+', 250 '+(42+(n*11)%46)+' S 370 26, 415 64" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="9 9" opacity=".8"/>'
+  +'<circle cx="14" cy="'+(64+(n%3)*12)+'" r="7" fill="#2dd4cf"/><rect x="378" y="46" width="16" height="16" fill="#fff"/><rect x="378" y="46" width="8" height="8" fill="#2e1a47"/><rect x="386" y="54" width="8" height="8" fill="#2e1a47"/></svg>';
+}
+function render(){
+  var list=TRACKS.filter(function(t){
+    if(state.diff!=='all' && t.diff!==state.diff) return false;
+    if(state.cat!=='all' && t.cat!==state.cat) return false;
+    if(state.q){ var hay=(t.title+' '+t.author+' '+t.tags.join(' ')+' '+t.cat+' '+t.diff).toLowerCase(); if(hay.indexOf(state.q)===-1) return false; }
+    return true;
+  });
+  if(state.sort==='copies') list.sort(function(a,b){return b.copies-a.copies});
+  if(state.sort==='newest') list.sort(function(a,b){return b.date.localeCompare(a.date)});
+  if(state.sort==='az') list.sort(function(a,b){return a.title.localeCompare(b.title)});
+  if(state.sort==='easiest') list.sort(function(a,b){return diffRank[a.diff]-diffRank[b.diff]||b.copies-a.copies});
+  if(state.sort==='hardest') list.sort(function(a,b){return diffRank[b.diff]-diffRank[a.diff]||b.copies-a.copies});
+  var grid=document.getElementById('grid');
+  if(isLoadingTracks){
+    document.getElementById('resultMeta').textContent='Loading tracks from the shared library…';
+  } else {
+    document.getElementById('resultMeta').textContent='Showing '+list.length+' of '+TRACKS.length+' tracks'+(state.diff!=='all'?' • '+state.diff:'')+(state.cat!=='all'?' • '+state.cat:'');
+  }
+  document.getElementById('emptyLibrary').classList.toggle('show', !isLoadingTracks && TRACKS.length===0);
+  document.getElementById('emptySearch').classList.toggle('show', TRACKS.length>0 && list.length===0);
+  document.getElementById('statTracks').textContent=TRACKS.length;
+  grid.innerHTML=list.map(function(t){
+    var isLiked=!!liked[t.id];
+    var isReported=!!reported[t.id];
+    var art=t.img?'<img class="photo" src="'+escapeHtml(t.img)+'" alt="Picture of the track '+escapeHtml(t.title)+'" loading="lazy">':artSVG(t);
+    return '<article class="card"><div class="card-art">'+art+'<div class="card-badges"><span class="badge '+diffClass[t.diff]+'">'+t.diff+'</span><span class="badge b-cat">'+t.cat+'</span></div></div>'
+    +'<div class="card-body"><h3>'+escapeHtml(t.title)+'</h3><p class="meta">By <strong>'+escapeHtml(t.author)+'</strong><br>'+escapeHtml(t.desc)+'</p>'
+    +'<div class="tags">'+t.tags.map(function(x){return '<span class="tag">#'+escapeHtml(x)+'</span>'}).join('')+(isReported?'<span class="tag" style="background:var(--hard-bg);color:var(--hard);border-color:transparent">⚑ Reported broken</span>':'')+'</div>'
+    +'<div class="card-foot"><span class="copies"><b>'+t.copies.toLocaleString()+'</b> copies<br><span style="font-weight:600">♥ '+t.likes+' likes</span></span>'
+    +'<span class="actions"><button class="icon-btn'+(isLiked?' liked':'')+'" data-like="'+escapeHtml(String(t.id))+'" aria-label="Like '+escapeHtml(t.title)+'">'+(isLiked?'♥':'♡')+'</button><button class="icon-btn" data-view="'+escapeHtml(String(t.id))+'" aria-label="View code for '+escapeHtml(t.title)+'">👁</button><button class="icon-btn'+(isReported?' reported':'')+'" data-report="'+escapeHtml(String(t.id))+'" aria-label="Report broken code for '+escapeHtml(t.title)+'" title="Report broken code">⚑</button><button class="copy-btn" data-copy="'+escapeHtml(String(t.id))+'">Copy Code</button></span></div></div></article>';
+  }).join('');
+  grid.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click',function(){ var t=findTrack(b.getAttribute('data-copy')); if(!t) return; copyText(t.code,b); if(t.supabaseId){ callRpc('increment_track_copies', t.supabaseId).then(function(newCount){ if(typeof newCount==='number') t.copies=newCount; else t.copies++; render(); }).catch(function(){ t.copies++; render(); }); } else { t.copies++; setTimeout(render,650); } }); });
+  grid.querySelectorAll('[data-like]').forEach(function(b){ b.addEventListener('click',function(){ var id=b.getAttribute('data-like'); var t=findTrack(id); if(!t) return; if(liked[id]){ showToast('You already liked "'+t.title+'".'); return; } liked[id]=true; saveState(); if(t.supabaseId){ callRpc('increment_track_likes', t.supabaseId).then(function(newCount){ if(typeof newCount==='number') t.likes=newCount; else t.likes++; render(); }).catch(function(){ t.likes++; render(); }); } else { t.likes++; render(); } }); });
+  grid.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ var t=findTrack(b.getAttribute('data-view')); if(t) openModal(t); }); });
+  grid.querySelectorAll('[data-report]').forEach(function(b){ b.addEventListener('click',function(){ var t=findTrack(b.getAttribute('data-report')); if(!t) return; if(reported[t.id]){ showToast('Already reported — "'+t.title+'" is marked as broken.'); return; } reported[t.id]=true; saveState(); render(); showToast('Thanks — "'+t.title+'" was reported as a broken code.'); if(t.supabaseId){ callRpc('increment_track_reports', t.supabaseId).then(function(newCount){ if(typeof newCount==='number') t.reports=newCount; }).catch(function(){}); } }); });
+}
+function findTrack(id){ return TRACKS.filter(function(t){return String(t.id)===String(id)})[0]; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+function showToast(msg){ var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show')},2200); }
+function copyText(text, btn){
+  function done(){ if(btn){ var old=btn.textContent; btn.textContent='✓ Copied!'; btn.classList.add('copied'); setTimeout(function(){btn.textContent=old; btn.classList.remove('copied')},1400);} showToast('✓ Code copied — now paste it in PolyTrack → Import'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); }); } else fallback();
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+}
+var modalTrack=null;
+function openModal(t){ modalTrack=t; document.getElementById('modalTitle').textContent=t.title; document.getElementById('modalMeta').textContent='By '+t.author+' • '+t.diff+' • '+t.cat; document.getElementById('modalCode').textContent=t.code; document.getElementById('modal').classList.add('open'); }
+document.getElementById('modalClose').addEventListener('click',function(){document.getElementById('modal').classList.remove('open')});
+document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+document.getElementById('modalCopy').addEventListener('click',function(){ if(!modalTrack) return; copyText(modalTrack.code,this); if(modalTrack.supabaseId){ var mt=modalTrack; callRpc('increment_track_copies', mt.supabaseId).then(function(newCount){ if(typeof newCount==='number') mt.copies=newCount; else mt.copies++; render(); }).catch(function(){ mt.copies++; render(); }); } });
+document.getElementById('searchInput').addEventListener('input',function(e){ state.q=e.target.value.trim().toLowerCase(); render(); });
+document.getElementById('sortSelect').addEventListener('change',function(e){ state.sort=e.target.value; render(); });
+document.getElementById('catSelect').addEventListener('change',function(e){ state.cat=e.target.value; render(); });
+document.getElementById('diffChips').addEventListener('click',function(e){ var b=e.target.closest('[data-diff]'); if(!b) return; document.querySelectorAll('#diffChips .chip').forEach(function(c){c.classList.remove('active')}); b.classList.add('active'); state.diff=b.getAttribute('data-diff'); render(); });
+function checkCode(code){
+  if(!code) return 'The code box is empty — paste the full code you exported from PolyTrack.';
+  if(/\s/.test(code)) return 'That code has spaces or line breaks in it. In PolyTrack, use Export / Share, copy the whole code as one single line, and paste it here without adding anything before or after it.';
+  if(code.indexOf('PolyTrack2')!==0 && code.indexOf('PolyTrack1')!==0 && code.indexOf('v3')!==0) return 'That doesn\'t start like a PolyTrack code — a real export begins with "PolyTrack2", "PolyTrack1", or "v3". Re-copy the code using PolyTrack\'s Export / Share button.';
+  if(!/^[A-Za-z0-9\-_.,;:\/+=%]+$/.test(code)) return 'That code includes characters PolyTrack codes don\'t use. Copy the code straight from the game — don\'t type it out or edit any part of it.';
+  if(code.length<40) return 'That code is only '+code.length+' characters — too short to hold a whole track. Make sure you copied the entire code, from the very start to the very end.';
+  return '';
+}
+var pendingImage='';
+var MAX_PIC_BYTES=8*1024*1024;
+function clearPicture(){
+  pendingImage='';
+  document.getElementById('fPic').value='';
+  document.getElementById('picPreview').classList.remove('show');
+  document.getElementById('picPreviewImg').removeAttribute('src');
+}
+document.getElementById('picRemove').addEventListener('click',clearPicture);
+document.getElementById('fPic').addEventListener('change',function(e){
+  var file=e.target.files && e.target.files[0];
+  if(!file) return;
+  var errBox=document.getElementById('submitError');
+  function picReject(msg){ errBox.textContent=msg; errBox.classList.add('show'); clearPicture(); }
+  if(file.type.indexOf('image/')!==0){ picReject('That file isn\'t a picture. Choose an image file (PNG, JPG, or WebP) — a screenshot of your track works great.'); return; }
+  if(file.size>MAX_PIC_BYTES){ picReject('That picture is '+(file.size/1048576).toFixed(1)+' MB — too big. Pictures must be 8 MB or smaller. Try a screenshot instead of a full-size photo.'); return; }
+  var reader=new FileReader();
+  reader.onerror=function(){ picReject('That picture couldn\'t be read. Try a different image file.'); };
+  reader.onload=function(){
+    var img=new Image();
+    img.onerror=function(){ picReject('That picture couldn\'t be opened as an image. Try a PNG or JPG screenshot.'); };
+    img.onload=function(){
+      var maxDim=900, w=img.naturalWidth, h=img.naturalHeight, scale=Math.min(1, maxDim/Math.max(w,h));
+      var cw=Math.max(1,Math.round(w*scale)), ch=Math.max(1,Math.round(h*scale));
+      var canvas=document.createElement('canvas'); canvas.width=cw; canvas.height=ch;
+      var ctx=canvas.getContext('2d'); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,cw,ch); ctx.drawImage(img,0,0,cw,ch);
+      var dataUrl='';
+      try{ dataUrl=canvas.toDataURL('image/jpeg',0.82); }catch(err){ picReject('That picture couldn\'t be prepared for saving. Try a different image file.'); return; }
+      pendingImage=dataUrl;
+      errBox.classList.remove('show');
+      document.getElementById('picPreviewImg').src=dataUrl;
+      document.getElementById('picPreviewName').textContent=file.name+' — ready ('+cw+'×'+ch+', shrunk to fit)';
+      document.getElementById('picPreview').classList.add('show');
+      showToast('Picture added — it will show on your track card once approved.');
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+function dataUrlToBlob(dataUrl){
+  var parts=dataUrl.split(',');
+  var mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/jpeg';
+  var bstr=atob(parts[1]||'');
+  var n=bstr.length; var u8=new Uint8Array(n);
+  while(n--){ u8[n]=bstr.charCodeAt(n); }
+  return new Blob([u8],{type:mime});
+}
+function makeImagePath(){
+  var rand='';
+  try{ if(window.crypto && crypto.randomUUID) rand=crypto.randomUUID(); }catch(e){}
+  if(!rand) rand=Date.now()+'-'+Math.random().toString(36).slice(2,10);
+  return rand+'.jpg';
+}
+function uploadPendingImage(){
+  if(!pendingImage) return Promise.resolve(null);
+  var path=makeImagePath();
+  var blob=dataUrlToBlob(pendingImage);
+  return fetch(SUPABASE_URL+'/storage/v1/object/track-images/'+encodeURIComponent(path), {
+    method:'POST',
+    headers: sbHeaders({'Content-Type':'image/jpeg','x-upsert':'false'}),
+    body: blob
+  }).then(function(res){
+    if(!res.ok) throw new Error('Image upload failed '+res.status);
+    return path;
+  });
+}
+document.getElementById('submitForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var form=e.target;
+  var title=document.getElementById('fTitle').value.trim(), author=document.getElementById('fAuthor').value.trim(), code=document.getElementById('fCode').value.trim();
+  var errBox=document.getElementById('submitError'), okBox=document.getElementById('submitSuccess');
+  var submitBtn=document.getElementById('submitBtn');
+  function reject(msg){ errBox.textContent=msg; errBox.classList.add('show'); okBox.classList.remove('show'); showToast('Not submitted — see the message in the form.'); errBox.scrollIntoView({behavior:'smooth',block:'center'}); }
+  if(!title||!author){ reject('Almost there: add a track name and your name + grade, then try again.'); return; }
+  var codeProblem=checkCode(code);
+  if(codeProblem){ reject('Your track wasn\u2019t submitted. '+codeProblem+' Remember: this is a basic format check only — this page can\u2019t test codes inside PolyTrack itself.'); return; }
+  var dupe=null;
+  for(var i=0;i<TRACKS.length;i++){ if(TRACKS[i].code===code){ dupe=TRACKS[i]; break; } }
+  if(dupe){ reject('That exact code is already in the library as "'+dupe.title+'" by '+dupe.author+' — the same track can\u2019t be submitted twice. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
+  errBox.classList.remove('show'); okBox.classList.remove('show');
+  var originalBtnText=submitBtn?submitBtn.textContent:'';
+  if(submitBtn){ submitBtn.disabled=true; submitBtn.textContent='Submitting…'; }
+  var difficulty=document.getElementById('fDiff').value;
+  var category=document.getElementById('fCat').value;
+  uploadPendingImage()
+    .catch(function(err){
+      // If image upload fails, continue without image but warn in console; submission itself is more important.
+      // Storage limit is 2 MB — our shrunk JPEG should be well under that.
+      if(window.console && console.warn) console.warn('Image upload failed, submitting without picture', err);
+      return null;
+    })
+    .then(function(imagePath){
+      var payload={title:title,author:author,code:code,difficulty:difficulty,category:category,description:'',image_path:imagePath,status:'pending',likes:0,copies:0,reports:0};
+      return fetch(SUPABASE_URL+'/rest/v1/tracks', {
+        method:'POST',
+        headers: sbHeaders({'Content-Type':'application/json','Prefer':'return=minimal'}),
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        if(res.ok) return {ok:true};
+        return res.text().then(function(txt){
+          var parsed=null; try{ parsed=JSON.parse(txt); }catch(e){}
+          return {ok:false, status:res.status, body:parsed, raw:txt};
+        });
+      });
+    })
+    .then(function(result){
+      if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent=originalBtnText; }
+      if(!result.ok){
+        var isDupe=false;
+        if(result.status===409) isDupe=true;
+        if(result.body && (result.body.code==='23505' || (result.body.message && result.body.message.indexOf('duplicate')!==-1) || (result.body.message && result.body.message.indexOf('tracks_code')!==-1))) isDupe=true;
+        if(result.raw && result.raw.indexOf('23505')!==-1) isDupe=true;
+        if(isDupe){ reject('That exact code is already in the library — the same track can\u2019t be submitted twice. It may already be approved or waiting for approval. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
+        if(result.body && result.body.message){ reject('Your track wasn\u2019t submitted. '+result.body.message+' Check your code and try again. If this keeps happening, try again in a little while.'); return; }
+        reject('Your track wasn\u2019t submitted — the shared library couldn\u2019t be reached (error '+result.status+'). Check your connection and try again.');
+        return;
+      }
+      okBox.classList.add('show');
+      showToast('Submitted! Your track is waiting for approval.');
+      form.reset(); clearPicture(); document.getElementById('fDiff').value='Medium'; document.getElementById('fCat').value='Speed';
+      okBox.scrollIntoView({behavior:'smooth',block:'center'});
+    })
+    .catch(function(err){
+      if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent=originalBtnText; }
+      if(window.console && console.warn) console.warn('Submit failed', err);
+      reject('Your track wasn\u2019t submitted — couldn\u2019t reach the shared library. Check your connection and try again.');
+    });
+});
+render();
+loadTracks();
+</script>
+</body>
+</html>
