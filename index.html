@@ -4,6 +4,9 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
+<script>
+(function(){try{var k='dodgen-polytrack-theme';var s=localStorage.getItem(k);var t=s==='light'||s==='dark'?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}})();
+</script>
 <link rel="icon" href="data:,"/>
 <title>Dodgen PolyTrack Codes</title>
 <style>
@@ -18,13 +21,22 @@
   --easy:#0a7d74; --easy-bg:#d9f2ef; --med:#6d3fc4; --med-bg:#ece5fb; --hard:#c2187a; --hard-bg:#fbe0ef; --expert:#4c2a9e; --expert-bg:#e6def8; --imp:#232038; --imp-bg:#e3e1ee;
   --radius:20px;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --deep:#7b5cc9; --bg:#0d0b1e; --surface:#1a1730; --surface2:#252040; --ink:#f0ecfa; --muted:#a9a3c2; --line:#332d52;
+:root[data-theme="dark"]{ --deep:#7b5cc9; --bg:#0d0b1e; --surface:#1a1730; --surface2:#252040; --ink:#f0ecfa; --muted:#a9a3c2; --line:#332d52;
   --frost:#2dd4cf; --frost-bright:#5eead4; --frost-soft:#0f2f33; --frost-deep:#99f6f0;
   --coral:#f472b6; --coral-deep:#f9a8d4; --coral-bright:#f06bb0;
   --hero-bg:linear-gradient(118deg,#241445 0%,#14102b 52%,#33102e 100%);
   --panel-bg:linear-gradient(120deg,#251650 0%,#181430 55%,#33122f 100%);
   --ok-bg:#0f3330; --ok-line:#1f5c56; --ok-ink:#a7ece6;
+  --easy:#5eead4; --med:#c4b5fd; --hard:#f9a8d4; --expert:#c4b5fd;
+  --easy-bg:#0f3330; --med-bg:#2c1e52; --hard-bg:#3d1030; --expert-bg:#2c1e52; --imp-bg:#232038; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --deep:#7b5cc9; --bg:#0d0b1e; --surface:#1a1730; --surface2:#252040; --ink:#f0ecfa; --muted:#a9a3c2; --line:#332d52;
+  --frost:#2dd4cf; --frost-bright:#5eead4; --frost-soft:#0f2f33; --frost-deep:#99f6f0;
+  --coral:#f472b6; --coral-deep:#f9a8d4; --coral-bright:#f06bb0;
+  --hero-bg:linear-gradient(118deg,#241445 0%,#14102b 52%,#33102e 100%);
+  --panel-bg:linear-gradient(120deg,#251650 0%,#181430 55%,#33122f 100%);
+  --ok-bg:#0f3330; --ok-line:#1f5c56; --ok-ink:#a7ece6;
+  --easy:#5eead4; --med:#c4b5fd; --hard:#f9a8d4; --expert:#c4b5fd;
   --easy-bg:#0f3330; --med-bg:#2c1e52; --hard-bg:#3d1030; --expert-bg:#2c1e52; --imp-bg:#232038; }
 }
 *{box-sizing:border-box}
@@ -48,14 +60,24 @@ button,select{ min-height:44px }
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 18px;min-height:44px;font-weight:800;font-size:14px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
 .btn-frost{background:var(--frost);color:#fff;border-color:var(--frost)}
 .btn-frost:hover{background:var(--frost-deep)}
-@media(prefers-color-scheme:dark){.btn-frost:hover{background:var(--frost-bright);color:#062e2b}}
+:root[data-theme="dark"] .btn-frost:hover{background:var(--frost-bright);color:#062e2b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-frost:hover{background:var(--frost-bright);color:#062e2b}}
 .btn-lava{background:var(--coral);color:#fff;border-color:transparent}
 .btn-lava:hover{background:var(--coral-deep)}
 .btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
 .btn-outline:hover{background:var(--surface)}
 .btn-basalt{background:var(--deep);color:#fff}
 .btn-white{background:var(--surface2);color:var(--ink)}
-@media(max-width:700px){ .nav a:not(:last-child){display:none} .logo-text span{display:none} .logo-text strong{font-size:15px} }
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap;flex:none}
+.theme-toggle:hover{border-color:var(--frost-bright);background:var(--surface)}
+.theme-toggle:focus-visible{outline:3px solid var(--frost-bright);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px;flex:none;display:block}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}:root:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}}
+@media(max-width:700px){ .nav a:not(.btn){display:none} .logo-text span{display:none} .logo-text strong{font-size:15px} .theme-toggle{padding:0 10px} .theme-toggle .theme-toggle-label{display:none} }
+@media(max-width:420px){ .topbar-inner{padding:0 12px;gap:8px} }
 
 /* HERO */
 .hero{background:var(--hero-bg);color:var(--ink);overflow:hidden;position:relative}
@@ -141,7 +163,8 @@ button,select{ min-height:44px }
 .icon-btn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:18px;color:var(--ink)}
 .icon-btn.liked{background:#fdf0f7;border-color:#f5c6e0;color:#b01e73}
 .icon-btn.reported{background:#fbe0ef;border-color:#f0a8cf;color:#8f1259}
-@media (prefers-color-scheme: dark){.icon-btn.reported{background:#3d1030;border-color:#7a2050;color:#fbcfe8}}
+:root[data-theme="dark"] .icon-btn.reported{background:#3d1030;border-color:#7a2050;color:#fbcfe8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .icon-btn.reported{background:#3d1030;border-color:#7a2050;color:#fbcfe8}}
 .diff-help{font-size:12.5px;color:var(--muted);line-height:1.6;margin:2px 0 0}
 .diff-help b{color:var(--ink)}
 .pic-preview{display:none;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
@@ -191,10 +214,12 @@ input[type="file"]{padding:10px 12px}
 .success.show{display:block}
 .error{display:none;background:#fbe0ef;border:1px solid #f0a8cf;color:#8f1259;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55}
 .error.show{display:block}
-@media (prefers-color-scheme: dark){.error{background:#3d1030;border-color:#7a2050;color:#fbcfe8}}
+:root[data-theme="dark"] .error{background:#3d1030;border-color:#7a2050;color:#fbcfe8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .error{background:#3d1030;border-color:#7a2050;color:#fbcfe8}}
 .conn-note{display:none;background:#fff8db;border:1px solid #e6cf7a;color:#5c4d0a;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;margin:0 0 14px}
 .conn-note.show{display:block}
-@media (prefers-color-scheme: dark){.conn-note{background:#2e2a12;border-color:#6b5e1f;color:#f5e7a1}}
+:root[data-theme="dark"] .conn-note{background:#2e2a12;border-color:#6b5e1f;color:#f5e7a1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .conn-note{background:#2e2a12;border-color:#6b5e1f;color:#f5e7a1}}
 .loading-note{font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px}
 
 /* FAQ */
@@ -234,6 +259,11 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
       <a href="#how">How to Import</a>
       <a href="#submit">Submit</a>
       <a href="#faq">FAQ</a>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="theme-toggle-label">Dark</span>
+      </button>
       <a class="btn btn-frost" href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener" style="min-height:40px">Play PolyTrack</a>
     </nav>
   </div>
@@ -318,7 +348,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <div class="grid" id="grid"></div>
     <div class="empty" id="emptyLibrary">
       <strong>No tracks yet — nice and quiet.</strong><br>
-      No approved tracks have been shared so far. Build a track in PolyTrack, export its code, and yours can be the first one in the library.
+      No tracks have been shared so far. Build a track in PolyTrack, export its code, and yours can be the first one in the library.
       <br><a class="btn btn-lava" href="#submit" style="margin-top:16px">Add the first track</a>
     </div>
     <div class="empty" id="emptySearch"><strong style="font-size:18px">No tracks match that search.</strong><br>Try a different word, or clear the difficulty filter above.</div>
@@ -343,7 +373,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
   <!-- SUBMIT -->
   <section class="section" id="submit">
     <div class="submit-wrap">
-      <div><h3>Built a track?<br><span class="coral-word">Share it here.</span></h3><p style="margin-bottom:14px">Made something in the PolyTrack editor you're proud of? Add it here so other Dodgen students can try it. Submissions go straight to the <strong>shared library</strong> and appear publicly right away for everyone visiting this page. Keep your original code saved in PolyTrack too, just in case. Before a track is sent, the form runs a <strong>basic format check</strong> on the code: it must start with PolyTrack2, PolyTrack1, or v3, contain no spaces or line breaks, use only the characters PolyTrack codes use, and be long enough to hold a whole track. The same code also can't be submitted twice. That's a format check only — it can't test the code inside the game, so passing isn't a guarantee the code imports.</p><p style="font-size:13.5px">Tip: In PolyTrack, open your track → Export / Share → copy the code, then paste it in the form. Use your first name + grade only — no last names. You can also add a picture of your track — a screenshot works great. Pictures are uploaded with your submission and show on the card.</p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="note-chip">✓ Friendly for class sharing</span><span class="note-chip">✓ Free for all players</span><span class="note-chip">✓ Shared right away</span></div></div>
+      <div><h3>Built a track?<br><span class="coral-word">Share it here.</span></h3><p style="margin-bottom:14px">Made something in the PolyTrack editor you're proud of? Add it here so other Dodgen students can try it. Submissions go straight into the <strong>shared library</strong> — your track is <strong>live right away</strong>, so everyone visiting this page can see and copy it as soon as you submit. Keep your original code saved in PolyTrack too, just in case. Before a track is sent, the form runs a <strong>basic format check</strong> on the code: it must start with PolyTrack2, PolyTrack1, or v3, contain no spaces or line breaks, use only the characters PolyTrack codes use, and be long enough to hold a whole track. The same code also can't be submitted twice. That's a format check only — it can't test the code inside the game, so passing isn't a guarantee the code imports.</p><p style="font-size:13.5px">Tip: In PolyTrack, open your track → Export / Share → copy the code, then paste it in the form. Use your first name + grade only — no last names. You can also add a picture of your track — a screenshot works great. Pictures are uploaded with your submission and show on your card right away.</p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="note-chip">✓ Friendly for class sharing</span><span class="note-chip">✓ Free for all players</span><span class="note-chip">✓ Live in the library right away</span></div></div>
       <form class="form" id="submitForm" novalidate>
         <div><label for="fTitle">Track name *</label><input id="fTitle" required placeholder="e.g. Panther Loop Deluxe" maxlength="48"></div>
         <div class="form-row"><div><label for="fAuthor">Your name + grade *</label><input id="fAuthor" required placeholder="e.g. Alex • 7th Grade" maxlength="32"></div><div><label for="fDiff">Difficulty</label><select id="fDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Expert</option><option>Impossible</option></select></div></div>
@@ -353,7 +383,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
         <div><label for="fPic">Picture of your track (optional)</label><input id="fPic" type="file" accept="image/*"><p class="diff-help">A screenshot of your track works great. Images only, up to 8 MB — big pictures are shrunk down automatically before they're saved.</p><div class="pic-preview" id="picPreview"><img id="picPreviewImg" alt="Preview of your track picture"><div class="pic-preview-bar"><span id="picPreviewName">Picture ready</span><button type="button" class="pic-remove" id="picRemove">Remove picture</button></div></div></div>
         <div class="error" id="submitError" role="alert"></div>
         <button class="btn btn-lava" type="submit" id="submitBtn" style="width:100%">Submit my track</button>
-        <div class="success" id="submitSuccess"><strong>Thanks — your track was submitted and is now in the public library.</strong> Reload the page if you don't see it in the list above yet. The basic format check passed, but that's not a guarantee the code imports in PolyTrack.</div>
+        <div class="success" id="submitSuccess"><strong>Thanks — your track is live!</strong> It now appears in the library above for everyone to see and copy. The basic format check passed, but that's not a guarantee the code imports in PolyTrack.</div>
       </form>
     </div>
   </section>
@@ -366,9 +396,9 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
       <details><summary>What difficulty should I start with?</summary><div class="ans">Start with <strong>Easy</strong> tracks — wide turns and no traps. Move to Medium once you can finish without falling off, then try Hard and Expert for loops and tight turns.</div></details>
       <details><summary>Can I play on a school Chromebook?</summary><div class="ans">PolyTrack runs in the browser, so it works on most Chromebooks with a keyboard. Play only during times and places where games are allowed — free time, game club, or at home — and follow your school's acceptable-use rules.</div></details>
       <details><summary>Why isn't my code working?</summary><div class="ans">Almost always it's an incomplete copy. Re-tap Copy Code on the card (don't select the text by hand), make sure there are no extra spaces, and paste it into the latest version of PolyTrack. If it still fails, the track may have been made in an older version.</div></details>
-      <details><summary>Can I submit my own track?</summary><div class="ans">Yes — use the Submit form above. Build your track in PolyTrack's editor, export the code, and add your track name, first name + grade, and difficulty. You can attach a picture of your track too. The form first runs a basic format check on the code — right starting text (PolyTrack2, PolyTrack1, or v3), no spaces or line breaks, and long enough to be a whole track — and it rejects a code that's already in the library. Passing the check isn't a guarantee the code imports in the game. If it passes, your track is sent to the shared library and appears publicly right away.</div></details>
+      <details><summary>Can I submit my own track?</summary><div class="ans">Yes — use the Submit form above. Build your track in PolyTrack's editor, export the code, and add your track name, first name + grade, and difficulty. You can attach a picture of your track too. The form first runs a basic format check on the code — right starting text (PolyTrack2, PolyTrack1, or v3), no spaces or line breaks, and long enough to be a whole track — and it rejects a code that's already in the library. Passing the check isn't a guarantee the code imports in the game. If it passes, your track goes live in the shared library right away for everyone to see.</div></details>
       <details><summary>What if a code doesn't work?</summary><div class="ans">Tap the <strong>⚑ flag button</strong> on the track's card to report it as broken. The report is sent to the shared library so it can be checked, and the card stays marked on this browser. The track's creator (or a teacher) can re-export a fresh code from PolyTrack and submit it again.</div></details>
-      <details><summary>Where are submitted tracks saved?</summary><div class="ans">In the shared library, so tracks are visible to everyone who opens this page — not just on your device. New submissions appear right away. Pictures you attach are uploaded with your submission and shown on the card. Your likes and broken-code reports on this browser are remembered on this device so cards stay marked for you. Keep your original codes saved in PolyTrack too, just in case.</div></details>
+      <details><summary>Where are submitted tracks saved?</summary><div class="ans">In the shared library, so tracks are visible to everyone who opens this page — not just on your device. New submissions appear in the library right away. Pictures you attach are uploaded with your submission and shown on your card. Your likes and broken-code reports on this browser are remembered on this device so cards stay marked for you. Keep your original codes saved in PolyTrack too, just in case.</div></details>
       <details><summary>Who made this site?</summary><div class="ans"><strong>Dodgen PolyTrack Codes</strong> was made by <strong>Frosted Lava</strong> as a friendly place for Dodgen students to share PolyTrack tracks. The game itself is by Kodub at kodub.com — this page just collects tracks in one spot so racers don't have to pass codes around on paper.</div></details>
     </div>
   </section>
@@ -431,6 +461,42 @@ function saveState(){
 // Backwards-compat alias used elsewhere in older code paths
 function saveLocalState(){ saveState(); }
 loadState();
+var THEME_KEY='dodgen-polytrack-theme';
+function getCurrentTheme(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; }
+function applyTheme(theme, persist){
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme=theme;
+  var btn=document.getElementById('themeToggle');
+  if(btn){
+    var isDark=theme==='dark';
+    btn.setAttribute('aria-pressed', isDark?'true':'false');
+    btn.setAttribute('aria-label', isDark?'Switch to light mode':'Switch to dark mode');
+    var lbl=btn.querySelector('.theme-toggle-label');
+    if(lbl) lbl.textContent=isDark?'Light':'Dark';
+  }
+  if(persist){ try{ window.localStorage.setItem(THEME_KEY, theme); }catch(e){} }
+}
+function initThemeToggle(){
+  applyTheme(getCurrentTheme(), false);
+  var btn=document.getElementById('themeToggle');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var next=getCurrentTheme()==='dark'?'light':'dark';
+      applyTheme(next, true);
+    });
+  }
+  try{
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var onSysChange=function(e){
+      var stored=null;
+      try{ stored=window.localStorage.getItem(THEME_KEY); }catch(err){}
+      if(stored!=='light'&&stored!=='dark'){ applyTheme(e.matches?'dark':'light', false); }
+    };
+    if(mq.addEventListener) mq.addEventListener('change', onSysChange);
+    else if(mq.addListener) mq.addListener(onSysChange);
+  }catch(e){}
+}
+initThemeToggle();
 function mapRowToTrack(row){
   var imgUrl=row.image_path?publicImageUrl(row.image_path):'';
   var tags=[];
@@ -481,7 +547,7 @@ function loadTracks(){
       supabaseOK=false;
       isLoadingTracks=false;
       TRACKS=[];
-      showConnNote('Couldn\u2019t reach the shared track library right now. Check your connection and refresh the page to try again. Tracks already approved are safely stored — this is just a loading hiccup.');
+      showConnNote('Couldn\u2019t reach the shared track library right now — your connection or network may be blocking it. The rest of this page still works: you can read How to Import and the FAQ below. Check your connection and refresh to try loading tracks again. Tracks already shared are safely stored — this is just a loading hiccup.');
       render();
       if(window.console && console.warn) console.warn('Supabase load failed', err);
     });
@@ -528,10 +594,12 @@ function render(){
   var grid=document.getElementById('grid');
   if(isLoadingTracks){
     document.getElementById('resultMeta').textContent='Loading tracks from the shared library…';
+  } else if(!supabaseOK && TRACKS.length===0){
+    document.getElementById('resultMeta').textContent='Track library couldn\u2019t load — see the note above. The rest of the page is still available.';
   } else {
     document.getElementById('resultMeta').textContent='Showing '+list.length+' of '+TRACKS.length+' tracks'+(state.diff!=='all'?' • '+state.diff:'')+(state.cat!=='all'?' • '+state.cat:'');
   }
-  document.getElementById('emptyLibrary').classList.toggle('show', !isLoadingTracks && TRACKS.length===0);
+  document.getElementById('emptyLibrary').classList.toggle('show', !isLoadingTracks && supabaseOK && TRACKS.length===0);
   document.getElementById('emptySearch').classList.toggle('show', TRACKS.length>0 && list.length===0);
   document.getElementById('statTracks').textContent=TRACKS.length;
   grid.innerHTML=list.map(function(t){
@@ -686,14 +754,15 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
         if(result.status===409) isDupe=true;
         if(result.body && (result.body.code==='23505' || (result.body.message && result.body.message.indexOf('duplicate')!==-1) || (result.body.message && result.body.message.indexOf('tracks_code')!==-1))) isDupe=true;
         if(result.raw && result.raw.indexOf('23505')!==-1) isDupe=true;
-        if(isDupe){ reject('That exact code is already in the library — the same track can\u2019t be submitted twice. It may already be in the library. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
+        if(isDupe){ reject('That exact code is already in the library — the same track can\u2019t be submitted twice. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
         if(result.body && result.body.message){ reject('Your track wasn\u2019t submitted. '+result.body.message+' Check your code and try again. If this keeps happening, try again in a little while.'); return; }
         reject('Your track wasn\u2019t submitted — the shared library couldn\u2019t be reached (error '+result.status+'). Check your connection and try again.');
         return;
       }
       okBox.classList.add('show');
-      showToast('Submitted! Your track is now in the library.');
+      showToast('Submitted! Your track is live in the library.');
       form.reset(); clearPicture(); document.getElementById('fDiff').value='Medium'; document.getElementById('fCat').value='Speed';
+      loadTracks();
       okBox.scrollIntoView({behavior:'smooth',block:'center'});
     })
     .catch(function(err){
