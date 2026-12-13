@@ -430,7 +430,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <div class="submit-wrap">
       <div><h3>Built a track?<br><span class="coral-word">Share it here.</span></h3><p style="margin-bottom:14px">Made something in the PolyTrack editor you're proud of? Add it here so other Dodgen students can try it. Submissions go straight into the <strong>shared library</strong> — your track is <strong>live right away</strong>, so everyone visiting this page can see and copy it as soon as you submit. Keep your original code saved in PolyTrack too, just in case. Before a track is sent, the form runs a <strong>basic format check</strong> on the code: it must start with PolyTrack2, PolyTrack1, or v3, contain no spaces or line breaks, use only the characters PolyTrack codes use, and be long enough to hold a whole track. The same code also can't be submitted twice. That's a format check only — it can't test the code inside the game, so passing isn't a guarantee the code imports.</p><p style="font-size:13.5px">Tip: In PolyTrack, open your track → Export / Share → copy the code, then paste it in the form. Use your first name + grade only — no last names. You can also add a picture of your track — a screenshot works great. Pictures are uploaded with your submission and show on your card right away.</p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="note-chip">✓ Friendly for class sharing</span><span class="note-chip">✓ Free for all players</span><span class="note-chip">✓ Live in the library right away</span></div></div>
       <form class="form" id="submitForm" novalidate>
-        <div class="auth-gate" id="submitAuthGate">To share or edit a track, sign in with your email first. Tap <strong>Sign in</strong> at the top — we’ll email you a magic link (no password to remember). Browsing, copying, and liking tracks stays open to everyone without signing in.</div>
+        <div class="auth-gate" id="submitAuthGate">No sign-in needed to share a track — anyone can publish. But if you want to <strong>edit or delete it later</strong>, tap <strong>Sign in</strong> at the top <em>before</em> you submit. Tracks shared without signing in are view-only afterward and can’t be changed.</div>
         <div class="edit-banner" id="editBanner"><strong>Editing your track:</strong> <span id="editBannerTitle"></span><br>Change anything below, replace or remove the picture, then save. <button type="button" class="pic-remove" id="cancelEditBtn" style="margin-top:8px">Cancel edit</button></div>
         <div><label for="fTitle">Track name *</label><input id="fTitle" required placeholder="e.g. Panther Loop Deluxe" maxlength="48"></div>
         <div class="form-row"><div><label for="fAuthor">Your name + grade *</label><input id="fAuthor" required placeholder="e.g. Alex • 7th Grade" maxlength="32"></div><div><label for="fDiff">Difficulty</label><select id="fDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Expert</option><option>Impossible</option></select></div></div>
@@ -470,19 +470,21 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <section class="settings-card" aria-labelledby="settingsAccountTitle">
       <h3 id="settingsAccountTitle">Account</h3>
       <div id="settingsSignedOut">
-        <p>You’re not signed in. Browsing, copying, and liking tracks works for everyone. Sign in with your email to submit tracks and edit the ones you own — we’ll email you a magic link, no password needed.</p>
+        <p>You’re not signed in. Browsing, copying, liking, and publishing tracks works for everyone — no account needed. Sign in with your email and a password if you want to edit or delete the tracks you share. New here? Use <strong>Create account</strong> with the same form.</p>
         <form id="settingsAuthForm" class="form" novalidate>
           <div><label for="settingsAuthEmail">Email address</label><input id="settingsAuthEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div><label for="settingsAuthPassword">Password</label><input id="settingsAuthPassword" type="password" autocomplete="current-password" placeholder="Your password" required></div>
           <div class="error" id="settingsAuthError" role="alert"></div>
-          <div class="success" id="settingsAuthSuccess"><strong>Check your email!</strong> A magic sign-in link is on its way. Open it on this device to finish signing in.</div>
-          <button class="btn btn-lava" type="submit" id="settingsAuthSendBtn" style="width:100%">Email me a sign-in link</button>
+          <div class="success" id="settingsAuthSuccess"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lava" type="submit" id="settingsAuthSignInBtn" style="flex:1">Sign in</button><button class="btn btn-outline" type="button" id="settingsAuthCreateBtn" style="flex:1">Create account</button></div>
+          <button class="btn" type="button" id="settingsAuthMagicBtn" style="border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%">Email me a magic link instead</button>
         </form>
         <p style="margin:12px 0 0;font-size:12.5px">Use the same email every time — your tracks are tied to it.</p>
       </div>
       <div id="settingsSignedIn" style="display:none">
         <p style="margin-bottom:10px">Signed in as</p>
         <p style="margin:0 0 14px"><span class="auth-email" id="settingsSignedInEmail" style="display:inline-block;max-width:100%"></span></p>
-        <p>You can submit new tracks from the library, and edit or delete the tracks you own — here in Settings or from their cards in the library.</p>
+        <p>You can submit new tracks from the library, and edit or delete the tracks you shared while signed in — here in Settings or from their cards in the library. Tracks you shared without signing in can’t be edited.</p>
         <button type="button" class="btn btn-outline" id="settingsSignOutBtn">Sign out</button>
       </div>
     </section>
@@ -490,8 +492,8 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <section class="settings-card" aria-labelledby="settingsMyTracksTitle">
       <h3 id="settingsMyTracksTitle">My tracks</h3>
       <div id="settingsMyTracksSignedOut">
-        <p>Sign in above to see the tracks you’ve submitted. Once you’re signed in, your tracks will show here with Edit and Delete buttons.</p>
-        <button type="button" class="btn btn-frost" id="settingsMyTracksSignInBtn">Sign in with email</button>
+        <p>Sign in above to see the tracks you’ve shared while signed in. Once you’re signed in, those tracks will show here with Edit and Delete buttons. Tracks shared without signing in aren’t listed here — they can’t be edited afterward.</p>
+        <button type="button" class="btn btn-frost" id="settingsMyTracksSignInBtn">Sign in</button>
       </div>
       <div id="settingsMyTracksSignedIn" style="display:none">
         <p id="settingsMyTracksMeta">Your submitted tracks:</p>
@@ -536,8 +538,8 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
       <details><summary>What difficulty should I start with?</summary><div class="ans">Start with <strong>Easy</strong> tracks — wide turns and no traps. Move to Medium once you can finish without falling off, then try Hard and Expert for loops and tight turns.</div></details>
       <details><summary>Can I play on a school Chromebook?</summary><div class="ans">PolyTrack runs in the browser, so it works on most Chromebooks with a keyboard. Play only during times and places where games are allowed — free time, game club, or at home — and follow your school's acceptable-use rules.</div></details>
       <details><summary>Why isn't my code working?</summary><div class="ans">Almost always it's an incomplete copy. Re-tap Copy Code on the card (don't select the text by hand), make sure there are no extra spaces, and paste it into the latest version of PolyTrack. If it still fails, the track may have been made in an older version.</div></details>
-      <details><summary>Can I submit my own track?</summary><div class="ans">Yes — first <strong>sign in with your email</strong> using the Sign in button at the top (you’ll get a magic link, no password). Then use the Submit form on the Tracks page. Build your track in PolyTrack's editor, export the code, and add your track name, first name + grade, and difficulty. You can attach a picture of your track too. The form first runs a basic format check on the code — right starting text (PolyTrack2, PolyTrack1, or v3), no spaces or line breaks, and long enough to be a whole track — and it rejects a code that's already in the library. Passing the check isn't a guarantee the code imports in the game. If it passes, your track goes live in the shared library right away for everyone to see.</div></details>
-      <details><summary>How do I edit or delete my track?</summary><div class="ans">Sign in with the <strong>same email</strong> you used when you submitted the track. Your tracks will show <strong>Edit</strong> and <strong>Delete</strong> buttons on their cards. Edit opens the form filled in with your track — change the name, code, difficulty, category, or picture and save. Tracks shared before sign-in existed don’t have an owner, so they stay view-only and can’t be edited from the site.</div></details>
+      <details><summary>Can I submit my own track?</summary><div class="ans">Yes — <strong>no sign-in needed</strong>. Use the Submit form on the Tracks page: build your track in PolyTrack's editor, export the code, and add your track name, first name + grade, and difficulty. You can attach a picture of your track too. The form first runs a basic format check on the code — right starting text (PolyTrack2, PolyTrack1, or v3), no spaces or line breaks, and long enough to be a whole track — and it rejects a code that's already in the library. Passing the check isn't a guarantee the code imports in the game. If it passes, your track goes live in the shared library right away for everyone to see. One catch: if you want to <strong>edit or delete</strong> your track later, sign in (top of the page, email + password) <em>before</em> you submit — tracks shared without signing in can't be changed afterward.</div></details>
+      <details><summary>How do I edit or delete my track?</summary><div class="ans">Sign in with the <strong>same email and password</strong> you used when you submitted the track. Your tracks will show <strong>Edit</strong> and <strong>Delete</strong> buttons on their cards and in Settings → My tracks. Edit opens the form filled in with your track — change the name, code, difficulty, category, or picture and save. Tracks shared without signing in (or before sign-in existed) don’t have an owner, so they stay view-only and can’t be edited from the site.</div></details>
       <details><summary>What if a code doesn't work?</summary><div class="ans">Tap the <strong>⚑ flag button</strong> on the track's card to report it as broken. The report is sent to the shared library so it can be checked, and the card stays marked on this browser. The track's creator (or a teacher) can re-export a fresh code from PolyTrack and submit it again.</div></details>
       <details><summary>Where are submitted tracks saved?</summary><div class="ans">In the shared library, so tracks are visible to everyone who opens this page — not just on your device. New submissions appear in the library right away. Pictures you attach are uploaded with your submission and shown on your card. Your likes and broken-code reports on this browser are remembered on this device so cards stay marked for you. Keep your original codes saved in PolyTrack too, just in case.</div></details>
       <details><summary>Who made this site?</summary><div class="ans"><strong>Dodgen PolyTrack Codes</strong> was made by <strong>Frosted Lava</strong> as a friendly place for Dodgen students to share PolyTrack tracks. The game itself is by Kodub at kodub.com — this page just collects tracks in one spot so racers don't have to pass codes around on paper.</div></details>
@@ -559,17 +561,19 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
   <div class="modal-box"><h3 id="modalTitle"></h3><p style="color:var(--muted);margin:0 0 12px;font-size:14px" id="modalMeta"></p><code id="modalCode"></code><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-basalt" id="modalCopy" style="flex:1">Copy Full Code</button><button class="btn" id="modalClose" style="border:1.5px solid var(--line);background:var(--surface);color:var(--ink)">Close</button></div></div>
 </div>
 
-<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="Sign in with email">
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="Sign in">
   <div class="modal-box">
-    <h3>Sign in with email</h3>
-    <p style="color:var(--muted);margin:0 0 14px;font-size:14.5px;line-height:1.6">Enter your email and we’ll send you a magic sign-in link — no password needed. Click the link in that email and you’ll come back here signed in, so you can submit tracks and edit the ones you own.</p>
+    <h3>Sign in</h3>
+    <p style="color:var(--muted);margin:0 0 14px;font-size:14.5px;line-height:1.6">Sign in with your email and a password so you can edit or delete the tracks you’ve shared. New here? Tap <strong>Create account</strong> — same form, no email link needed to get started. You don’t need an account to browse, copy, or publish tracks.</p>
     <form id="authForm" class="form" novalidate>
       <div><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password" required></div>
       <div class="error" id="authError" role="alert"></div>
-      <div class="success" id="authSuccess"><strong>Check your email!</strong> A magic sign-in link is on its way. Open it on this device to finish signing in. You can close this box while you wait.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lava" type="submit" id="authSendBtn" style="flex:1">Email me a sign-in link</button><button class="btn" type="button" id="authClose" style="border:1.5px solid var(--line);background:var(--surface);color:var(--ink)">Close</button></div>
+      <div class="success" id="authSuccess"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lava" type="submit" id="authSignInBtn" style="flex:1">Sign in</button><button class="btn btn-outline" type="button" id="authCreateBtn" style="flex:1">Create account</button><button class="btn" type="button" id="authClose" style="border:1.5px solid var(--line);background:var(--surface);color:var(--ink)">Close</button></div>
+      <button class="btn" type="button" id="authMagicBtn" style="border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%">Email me a magic link instead</button>
     </form>
-    <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:14px 0 0">Use the same email every time — your tracks are tied to it. Only you can edit tracks submitted while signed in with your email.</p>
+    <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:14px 0 0">Use the same email every time — your tracks are tied to it. Only you can edit tracks submitted while signed in.</p>
   </div>
 </div>
 
@@ -627,7 +631,7 @@ function saveState(){
 // Backwards-compat alias used elsewhere in older code paths
 function saveLocalState(){ saveState(); }
 loadState();
-/* ---------- Email sign-in (Supabase Auth, magic link) ---------- */
+/* ---------- Email sign-in (Supabase Auth: password primary, magic link secondary) ---------- */
 var AUTH_KEY='dodgen-polytrack-auth-v1';
 var authSession=null; // {access_token, refresh_token, expires_at}
 var currentUser=null; // {id, email}
@@ -725,6 +729,56 @@ function initAuth(){
 }
 function openAuthModal(){ var m=document.getElementById('authModal'); if(m) m.classList.add('open'); var em=document.getElementById('authEmail'); if(em) setTimeout(function(){em.focus();},50); }
 function closeAuthModal(){ var m=document.getElementById('authModal'); if(m) m.classList.remove('open'); }
+/* ---------- Email + password auth (primary) and magic link (secondary) ---------- */
+function friendlyAuthError(status, body){
+  var msg=((body&&(body.msg||body.message||body.error_description||body.error))||'').toString();
+  var lower=msg.toLowerCase();
+  if(lower.indexOf('invalid login credentials')!==-1) return 'That email and password don’t match. Check both and try again — or tap “Create account” if you’re new here.';
+  if(lower.indexOf('already registered')!==-1||lower.indexOf('already exists')!==-1||lower.indexOf('user already')!==-1) return 'That email already has an account. Use “Sign in” with your password instead.';
+  if(lower.indexOf('password should be at least')!==-1||lower.indexOf('weak password')!==-1||lower.indexOf('password is too')!==-1) return 'That password is too short or too weak — use at least 6 characters (longer is better).';
+  if(lower.indexOf('email not confirmed')!==-1) return 'Your account isn’t confirmed yet. Check your email for the confirmation message, tap its link, then sign in here.';
+  if(lower.indexOf('rate limit')!==-1||status===429) return 'Too many tries just now — wait a minute and try again.';
+  if(lower.indexOf('invalid email')!==-1||lower.indexOf('unable to validate email')!==-1) return 'That doesn’t look like a valid email address — check it and try again.';
+  if(lower.indexOf('provider')!==-1||lower.indexOf('disabled')!==-1||lower.indexOf('not enabled')!==-1||status===422) return 'Email sign-in isn’t turned on for this site yet. The site owner needs to enable the Email provider in Supabase Auth. Browsing, copying, and publishing tracks still work without signing in.';
+  if(msg) return 'Something went wrong: '+msg+' — check your details and try again.';
+  return 'Something went wrong (error '+status+'). Check your connection and try again.';
+}
+function parseAuthResponse(res){
+  return res.text().then(function(txt){ var parsed=null; try{ parsed=JSON.parse(txt); }catch(e){} return {ok:res.ok,status:res.status,body:parsed}; });
+}
+function applyAuthSession(data){
+  authSession={access_token:data.access_token,refresh_token:data.refresh_token||'',expires_at:Date.now()+(((data.expires_in||3600))*1000)};
+  if(data.user) currentUser={id:data.user.id,email:data.user.email||''};
+  saveAuthSession(); updateAuthUI();
+}
+/* mode: 'signin' | 'signup'. ui: {err, ok, setBusy} — err/ok are elements, setBusy(bool) toggles the form buttons. */
+function passwordAuth(mode, email, password, ui){
+  function fail(msg){ ui.err.textContent=msg; ui.err.classList.add('show'); ui.ok.classList.remove('show'); }
+  function succeed(html){ ui.ok.innerHTML=html; ui.ok.classList.add('show'); ui.err.classList.remove('show'); }
+  if(!email || email.indexOf('@')===-1){ fail('Enter a valid email address first.'); return; }
+  if(!password || password.length<6){ fail('Enter a password of at least 6 characters.'); return; }
+  ui.err.classList.remove('show'); ui.ok.classList.remove('show'); ui.setBusy(true);
+  var url = mode==='signup' ? SUPABASE_URL+'/auth/v1/signup' : SUPABASE_URL+'/auth/v1/token?grant_type=password';
+  fetch(url,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(parseAuthResponse).then(function(r){
+    ui.setBusy(false);
+    if(!r.ok){ fail(friendlyAuthError(r.status, r.body)); return; }
+    var data=r.body||{};
+    if(data.access_token){ applyAuthSession(data); succeed(mode==='signup'?'<strong>Account created — you’re signed in!</strong> Tracks you share now can be edited or deleted later from their cards or in Settings.':'<strong>Signed in!</strong> You can now edit or delete the tracks you own.'); showToast(mode==='signup'?'Account created — signed in as '+email:'Signed in as '+email); if(typeof closeAuthModal==='function') closeAuthModal(); return; }
+    if(mode==='signup' && data.user){ succeed('<strong>Almost done!</strong> Supabase is asking you to confirm this email first — check your inbox for the confirmation message, tap its link, then come back and sign in with your password.'); showToast('Check your email to confirm your account.'); return; }
+    fail('Something unexpected happened — try signing in with your password.');
+  }).catch(function(){ ui.setBusy(false); fail('Couldn’t reach sign-in — check your connection and try again. Your network may be blocking it (this can happen on school Wi‑Fi).'); });
+}
+function sendMagicLink(email, ui){
+  function fail(msg){ ui.err.textContent=msg; ui.err.classList.add('show'); ui.ok.classList.remove('show'); }
+  if(!email || email.indexOf('@')===-1){ fail('Enter a valid email address first — that’s where the magic link will be sent.'); return; }
+  ui.err.classList.remove('show'); ui.ok.classList.remove('show'); ui.setBusy(true);
+  fetch(SUPABASE_URL+'/auth/v1/otp',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,options:{shouldCreateUser:true}})}).then(parseAuthResponse).then(function(r){
+    ui.setBusy(false);
+    if(!r.ok){ fail(friendlyAuthError(r.status, r.body)); return; }
+    ui.ok.innerHTML='<strong>Check your email!</strong> A magic sign-in link is on its way. Open it on this device to finish signing in.';
+    ui.ok.classList.add('show'); showToast('Magic link sent — check your email.');
+  }).catch(function(){ ui.setBusy(false); fail('Couldn’t reach sign-in — check your connection and try again. Your network may be blocking it (this can happen on school Wi‑Fi).'); });
+}
 var THEME_KEY='dodgen-polytrack-theme';
 function getCurrentTheme(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; }
 function getThemePref(){ try{ var s=window.localStorage.getItem(THEME_KEY); if(s==='light'||s==='dark') return s; }catch(e){} return 'system'; }
@@ -951,29 +1005,16 @@ document.getElementById('signOutBtn').addEventListener('click',function(){
   function done(){ authSession=null; currentUser=null; saveAuthSession(); cancelEdit(); updateAuthUI(); showToast('Signed out. You can still browse and copy tracks.'); }
   if(token){ fetch(SUPABASE_URL+'/auth/v1/logout',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+token}}).then(done).catch(done); } else done();
 });
-document.getElementById('authForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var email=document.getElementById('authEmail').value.trim();
-  var errBox=document.getElementById('authError'); var okBox=document.getElementById('authSuccess'); var btn=document.getElementById('authSendBtn');
-  function aReject(msg){ errBox.textContent=msg; errBox.classList.add('show'); okBox.classList.remove('show'); }
-  if(!email || email.indexOf('@')===-1){ aReject('Enter a valid email address — that’s where your sign-in link will be sent.'); return; }
-  errBox.classList.remove('show'); okBox.classList.remove('show');
-  var old=btn.textContent; btn.disabled=true; btn.textContent='Sending…';
-  fetch(SUPABASE_URL+'/auth/v1/otp',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,options:{shouldCreateUser:true}})}).then(function(res){
-    return res.text().then(function(txt){ var parsed=null; try{parsed=JSON.parse(txt);}catch(e){} return {ok:res.ok,status:res.status,body:parsed,raw:txt}; });
-  }).then(function(r){
-    btn.disabled=false; btn.textContent=old;
-    if(!r.ok){
-      var msg=(r.body && (r.body.msg||r.body.message||r.body.error_description||r.body.error))||'';
-      if(r.status===422 || (msg && msg.toLowerCase().indexOf('provider')!==-1) || (msg && msg.toLowerCase().indexOf('disabled')!==-1) || (msg && msg.toLowerCase().indexOf('not enabled')!==-1)){
-        aReject('Email sign-in isn’t turned on for this site yet. The site owner needs to enable the Email provider in Supabase Auth and add this page as a redirect URL — then magic links will work. Browsing and copying tracks still work without signing in.');
-      } else if(msg){ aReject('Couldn’t send the sign-in link: '+msg+' — check the email address and try again.'); }
-      else { aReject('Couldn’t send the sign-in link (error '+r.status+'). Check your connection and try again. If this keeps happening, email sign-in may not be enabled yet.'); }
-      return;
-    }
-    okBox.classList.add('show'); showToast('Magic link sent — check your email.');
-  }).catch(function(){ btn.disabled=false; btn.textContent=old; aReject('Couldn’t reach sign-in — check your connection and try again. Your network may be blocking the library (this can happen on school Wi‑Fi).'); });
-});
+(function wireHeaderAuth(){
+  var form=document.getElementById('authForm'); if(!form) return;
+  var emailEl=document.getElementById('authEmail'), pwEl=document.getElementById('authPassword');
+  var errBox=document.getElementById('authError'), okBox=document.getElementById('authSuccess');
+  var signInBtn=document.getElementById('authSignInBtn'), createBtn=document.getElementById('authCreateBtn'), magicBtn=document.getElementById('authMagicBtn');
+  var ui={err:errBox, ok:okBox, setBusy:function(b){ [signInBtn,createBtn,magicBtn].forEach(function(x){ if(x){ x.disabled=b; } }); if(signInBtn) signInBtn.textContent=b?'Working…':'Sign in'; }};
+  form.addEventListener('submit',function(e){ e.preventDefault(); passwordAuth('signin', emailEl.value.trim(), pwEl.value, ui); });
+  if(createBtn) createBtn.addEventListener('click',function(){ passwordAuth('signup', emailEl.value.trim(), pwEl.value, ui); });
+  if(magicBtn) magicBtn.addEventListener('click',function(){ sendMagicLink(emailEl.value.trim(), ui); });
+})();
 document.getElementById('cancelEditBtn').addEventListener('click',function(){ cancelEdit(); showToast('Edit cancelled.'); });
 document.getElementById('deleteCancelBtn').addEventListener('click',function(){ document.getElementById('deleteModal').classList.remove('open'); pendingDeleteId=null; });
 document.getElementById('deleteModal').addEventListener('click',function(e){ if(e.target===this){ this.classList.remove('open'); pendingDeleteId=null; } });
@@ -1081,8 +1122,7 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
   var submitBtn=document.getElementById('submitBtn');
   var isEditing=!!editingTrackId;
   function reject(msg){ errBox.textContent=msg; errBox.classList.add('show'); okBox.classList.remove('show'); showToast(isEditing?'Not saved — see the message in the form.':'Not submitted — see the message in the form.'); errBox.scrollIntoView({behavior:'smooth',block:'center'}); }
-  if(!currentUser || !authSession){ reject('You need to sign in with your email before you can '+(isEditing?'save changes':'submit a track')+'. Tap “Sign in” at the top of the page — we’ll email you a magic link, no password needed. Then come back to this form.'); openAuthModal(); return; }
-  if(isEditing && !isOwner(findTrack(editingTrackId))){ reject('You can only edit tracks you submitted while signed in with this email.'); return; }
+  if(isEditing && (!currentUser || !isOwner(findTrack(editingTrackId)))){ reject('You can only edit tracks you submitted while signed in. Sign in with the same email and password you used to share this track, then try again.'); return; }
   if(!title||!author){ reject('Almost there: add a track name and your name + grade, then try again.'); return; }
   var codeProblem=checkCode(code);
   if(codeProblem){ reject((isEditing?'Your changes weren’t saved. ':'Your track wasn’t submitted. ')+codeProblem+' Remember: this is a basic format check only — this page can’t test codes inside PolyTrack itself.'); return; }
@@ -1095,8 +1135,7 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
   var difficulty=document.getElementById('fDiff').value;
   var category=document.getElementById('fCat').value;
   var description=document.getElementById('fDesc').value.trim();
-  ensureFreshSession().then(function(ok){
-    if(!ok || !currentUser){ throw new Error('session expired'); }
+  ensureFreshSession().then(function(){
     return uploadPendingImage().catch(function(err){ if(window.console && console.warn) console.warn('Image upload failed, continuing without new picture', err); return null; });
   }).then(function(newImagePath){
     var imagePath;
@@ -1110,7 +1149,7 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
         return res.text().then(function(txt){ var parsed=null; try{parsed=JSON.parse(txt);}catch(e){} return {ok:false,status:res.status,body:parsed,raw:txt,editing:true}; });
       });
     } else {
-      var payload={title:title,author:author,code:code,difficulty:difficulty,category:category,description:description,image_path:imagePath,status:'approved',likes:0,copies:0,reports:0,owner_id:currentUser.id};
+      var payload={title:title,author:author,code:code,difficulty:difficulty,category:category,description:description,image_path:imagePath,status:'approved',likes:0,copies:0,reports:0,owner_id:currentUser?currentUser.id:null};
       return fetch(SUPABASE_URL+'/rest/v1/tracks',{method:'POST',headers:authHeaders({'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify(payload)}).then(function(res){
         if(res.ok) return {ok:true,editing:false};
         return res.text().then(function(txt){ var parsed=null; try{parsed=JSON.parse(txt);}catch(e){} return {ok:false,status:res.status,body:parsed,raw:txt,editing:false}; });
@@ -1124,7 +1163,7 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
       if(result.body && (result.body.code==='23505' || (result.body.message && result.body.message.indexOf('duplicate')!==-1) || (result.body.message && result.body.message.indexOf('tracks_code')!==-1))) isDupe=true;
       if(result.raw && result.raw.indexOf('23505')!==-1) isDupe=true;
       if(isDupe){ reject('That exact code is already in the library — the same track can’t be submitted twice. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
-      if(result.status===401 || result.status===403){ reject('That didn’t save — your sign-in may have expired, or this track isn’t owned by your email. Sign in again with the same email you used to submit it, then try again. (The site owner also needs to add the owner rules in Supabase — see the setup note.)'); return; }
+      if(result.status===401 || result.status===403){ reject(result.editing ? 'Those changes didn’t save — your sign-in may have expired, or this track isn’t owned by your account. Sign in again with the same email and password you used to share it, then try again.' : 'That didn’t save — the shared library isn’t allowing this submission yet. If you’re signed in, try signing out and back in. The site owner may also need to update the library’s sharing rules in Supabase (see the setup note) so anyone can publish.'); return; }
       if(result.body && result.body.message){
         var m=result.body.message;
         if(m.indexOf('owner_id')!==-1){ reject('That didn’t save — the library isn’t set up for owners yet. The site owner needs to add the owner_id column in Supabase first. Your track wasn’t saved.'); return; }
@@ -1136,8 +1175,12 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
       okBox.innerHTML='<strong>Changes saved!</strong> Your updated track is live in the library above.';
       okBox.classList.add('show'); showToast('Saved! Your track was updated.');
       cancelEdit(); okBox.classList.add('show');
+    } else if(currentUser) {
+      okBox.innerHTML='<strong>Thanks — your track is live!</strong> It now appears in the library above for everyone to see and copy. Because you’re signed in, you can edit or delete it anytime from its card or in Settings → My tracks. The basic format check passed, but that’s not a guarantee the code imports in PolyTrack.';
+      okBox.classList.add('show'); showToast('Submitted! Your track is live in the library.');
+      form.reset(); pendingImage=''; editingImageRemoved=false; document.getElementById('picPreview').classList.remove('show'); document.getElementById('fDiff').value='Medium'; document.getElementById('fCat').value='Speed';
     } else {
-      okBox.innerHTML='<strong>Thanks — your track is live!</strong> It now appears in the library above for everyone to see and copy. You can edit or delete it anytime from its card while signed in with this email. The basic format check passed, but that’s not a guarantee the code imports in PolyTrack.';
+      okBox.innerHTML='<strong>Thanks — your track is live!</strong> It now appears in the library above for everyone to see and copy. Because you shared it without signing in, it can’t be edited or deleted later — sign in before submitting next time if you want that option. The basic format check passed, but that’s not a guarantee the code imports in PolyTrack.';
       okBox.classList.add('show'); showToast('Submitted! Your track is live in the library.');
       form.reset(); pendingImage=''; editingImageRemoved=false; document.getElementById('picPreview').classList.remove('show'); document.getElementById('fDiff').value='Medium'; document.getElementById('fCat').value='Speed';
     }
@@ -1145,7 +1188,6 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
   }).catch(function(err){
     if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent=originalBtnText; }
     if(window.console && console.warn) console.warn('Submit/save failed', err);
-    if(err && err.message==='session expired'){ reject('Your sign-in expired. Sign in again with your email, then try again.'); openAuthModal(); return; }
     reject('Couldn’t reach the shared library. Check your connection and try again.');
   });
 });
@@ -1246,20 +1288,15 @@ function updateSettingsUI(){
   var mySignIn=document.getElementById('settingsMyTracksSignInBtn'); if(mySignIn) mySignIn.addEventListener('click',function(){ var em=document.getElementById('settingsAuthEmail'); if(em){ em.focus(); em.scrollIntoView({behavior:'smooth',block:'center'}); } });
   var addBtn=document.getElementById('settingsAddTrackBtn'); if(addBtn) addBtn.addEventListener('click',function(){ showView('tracks','submit'); });
   var sForm=document.getElementById('settingsAuthForm');
-  if(sForm) sForm.addEventListener('submit',function(e){
-    e.preventDefault();
-    var email=document.getElementById('settingsAuthEmail').value.trim();
-    var errBox=document.getElementById('settingsAuthError'); var okBox=document.getElementById('settingsAuthSuccess'); var sBtn=document.getElementById('settingsAuthSendBtn');
-    function sReject(msg){ errBox.textContent=msg; errBox.classList.add('show'); okBox.classList.remove('show'); }
-    if(!email || email.indexOf('@')===-1){ sReject('Enter a valid email address — that’s where your sign-in link will be sent.'); return; }
-    errBox.classList.remove('show'); okBox.classList.remove('show');
-    var old=sBtn.textContent; sBtn.disabled=true; sBtn.textContent='Sending…';
-    fetch(SUPABASE_URL+'/auth/v1/otp',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,options:{shouldCreateUser:true}})}).then(function(res){ return res.text().then(function(txt){ var p=null; try{p=JSON.parse(txt);}catch(err){} return {ok:res.ok,status:res.status,body:p}; }); }).then(function(r){
-      sBtn.disabled=false; sBtn.textContent=old;
-      if(!r.ok){ var msg=(r.body && (r.body.msg||r.body.message||r.body.error_description||r.body.error))||''; if(r.status===422 || (msg && (msg.toLowerCase().indexOf('provider')!==-1||msg.toLowerCase().indexOf('disabled')!==-1||msg.toLowerCase().indexOf('not enabled')!==-1))){ sReject('Email sign-in isn’t turned on for this site yet. The site owner needs to enable the Email provider in Supabase Auth and add this page as a redirect URL — then magic links will work.'); } else if(msg){ sReject('Couldn’t send the sign-in link: '+msg); } else { sReject('Couldn’t send the sign-in link (error '+r.status+'). Check your connection and try again.'); } return; }
-      okBox.classList.add('show'); showToast('Magic link sent — check your email.');
-    }).catch(function(){ sBtn.disabled=false; sBtn.textContent=old; sReject('Couldn’t reach sign-in — check your connection and try again.'); });
-  });
+  if(sForm){
+    var sEmail=document.getElementById('settingsAuthEmail'), sPw=document.getElementById('settingsAuthPassword');
+    var sErr=document.getElementById('settingsAuthError'), sOk=document.getElementById('settingsAuthSuccess');
+    var sSignIn=document.getElementById('settingsAuthSignInBtn'), sCreate=document.getElementById('settingsAuthCreateBtn'), sMagic=document.getElementById('settingsAuthMagicBtn');
+    var sUi={err:sErr, ok:sOk, setBusy:function(b){ [sSignIn,sCreate,sMagic].forEach(function(x){ if(x){ x.disabled=b; } }); if(sSignIn) sSignIn.textContent=b?'Working…':'Sign in'; }};
+    sForm.addEventListener('submit',function(e){ e.preventDefault(); passwordAuth('signin', sEmail.value.trim(), sPw.value, sUi); });
+    if(sCreate) sCreate.addEventListener('click',function(){ passwordAuth('signup', sEmail.value.trim(), sPw.value, sUi); });
+    if(sMagic) sMagic.addEventListener('click',function(){ sendMagicLink(sEmail.value.trim(), sUi); });
+  }
   syncSettingsThemeUI(); updateSettingsUI();
 })();
 initAuth();
