@@ -322,7 +322,6 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
         <button type="button" class="btn btn-outline" id="signInBtn" style="min-height:40px">Sign in</button>
         <span id="signedInWrap" style="display:none;align-items:center;gap:8px"><span class="auth-email" id="signedInEmail" title="Signed in"></span><button type="button" class="btn btn-outline" id="signOutBtn" style="min-height:40px">Sign out</button></span>
       </div>
-      <a class="btn btn-frost" href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener" style="min-height:40px">Play PolyTrack</a>
     </nav>
   </div>
 </header>
@@ -507,7 +506,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <div class="how">
       <div class="step"><n>01</n><h4>Find a track</h4><p>Browse the Tracks page and pick one that matches your level. Start with Easy or Medium if you're new.</p></div>
       <div class="step"><n>02</n><h4>Copy the code</h4><p>Tap <strong>Copy Code</strong> on any card. The full code goes to your clipboard — no need to select it by hand.</p></div>
-      <div class="step"><n>03</n><h4>Open PolyTrack</h4><p>Go to <a href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener" style="color:var(--frost)">kodub.com/apps/polytrack</a> and open the track editor / Import.</p></div>
+      <div class="step"><n>03</n><h4>Open PolyTrack</h4><p>Go to kodub.com/apps/polytrack and open the track editor / Import.</p></div>
       <div class="step"><n>04</n><h4>Paste &amp; drive</h4><p>Paste the code, press Enter, and the track builds itself. Cruise it once to learn the turns, then chase a faster time.</p></div>
     </div>
     <div style="height:16px"></div>
@@ -533,7 +532,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <section class="settings-card" aria-labelledby="settingsAboutTitle">
       <h3 id="settingsAboutTitle">About</h3>
       <p><strong style="color:var(--ink)">Dodgen PolyTrack Codes</strong> is a friendly track-sharing library for Dodgen students to share PolyTrack tracks made in the game’s editor. Find a track, copy its code, and race it.</p>
-      <p>Game by <strong style="color:var(--ink)">Kodub</strong> — <a href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener noreferrer" style="color:var(--frost-deep);font-weight:700">play PolyTrack</a>. Community mods by CWC: <a href="https://cwctrack.cwcinc.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--frost-deep);font-weight:700">CWCTrack</a> (track tools and extras) and <a href="https://chauffeur.cwcinc.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--frost-deep);font-weight:700">Chauffeur</a> (AI driver). This site is not affiliated with Kodub.</p>
+      <p>Game by <strong style="color:var(--ink)">Kodub</strong>. Community mods by CWC: <a href="https://cwctrack.cwcinc.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--frost-deep);font-weight:700">CWCTrack</a> (track tools and extras) and <a href="https://chauffeur.cwcinc.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--frost-deep);font-weight:700">Chauffeur</a> (AI driver). This site is not affiliated with Kodub.</p>
       <span class="credit" style="background:var(--surface2);color:var(--ink);border-color:var(--line)">Made by Frosted Lava</span>
     </section>
 
@@ -1267,7 +1266,7 @@ function renderHeroPick(){
     +'<div class="hero-pick-actions"><button type="button" class="copy-btn" id="heroPickCopy">Copy Code</button>'
     +'<button type="button" class="btn btn-outline" id="heroPickAnother"'+(pool.length<2?' disabled title="This is the only track at that difficulty"':'')+'>\u21bb Another track</button></div>'
     +'<div class="hero-pick-foot"><span class="copies">'+pool.length+' track'+(pool.length===1?'':'s')+' to pick from</span>'
-    +'<a href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener noreferrer">Then open PolyTrack \u2197</a></div></div>';
+    +'</div></div>';
   wireSelect();
   var cp=document.getElementById('heroPickCopy');
   if(cp) cp.addEventListener('click',function(){
