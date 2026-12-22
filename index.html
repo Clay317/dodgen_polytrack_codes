@@ -1147,9 +1147,11 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
     if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent=originalBtnText; }
     if(!result.ok){
       var isDupe=false;
-      if(result.status===409) isDupe=true;
-      if(result.body && (result.body.code==='23505' || (result.body.message && result.body.message.indexOf('duplicate')!==-1) || (result.body.message && result.body.message.indexOf('tracks_code')!==-1))) isDupe=true;
-      if(result.raw && result.raw.indexOf('23505')!==-1) isDupe=true;
+      var bodyCode=result.body && result.body.code ? String(result.body.code) : '';
+      var bodyText=result.body ? ((result.body.message||'')+' '+(result.body.details||'')) : '';
+      if(bodyCode==='23505') isDupe=true;
+      else if(!result.body && result.raw && result.raw.indexOf('23505')!==-1) isDupe=true;
+      if(isDupe && /(owner|id_pkey|title|author)/i.test(bodyText) && !/code/i.test(bodyText)) isDupe=false;
       if(isDupe){ reject('That exact code is already in the library — the same track can’t be submitted twice. If you changed the track in PolyTrack, export a fresh code and submit that instead.'); return; }
       if(result.status===401 || result.status===403){ reject(result.editing ? 'Those changes didn’t save — your sign-in may have expired, or this track isn’t owned by your account. Sign in again with the same email and password you used to share it, then try again.' : 'That didn’t save — the shared library isn’t allowing this submission yet. If you’re signed in, try signing out and back in. The site owner may also need to update the library’s sharing rules in Supabase (see the setup note) so anyone can publish.'); return; }
       if(result.body && result.body.message){
