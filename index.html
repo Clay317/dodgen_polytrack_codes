@@ -180,6 +180,8 @@ input[type="file"]{padding:10px 12px}
 .copy-btn{background:var(--frost);color:#fff;border:none;padding:0 16px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
 .copy-btn:hover{background:var(--frost-deep)}
 .copy-btn.copied{background:#7c3aed}
+.load-more{display:none;justify-content:center;margin:22px 0 4px}
+.load-more.show{display:flex}
 .empty{display:none;text-align:center;padding:44px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted);line-height:1.65}
 .empty.show{display:block}
 .empty strong{font-size:19px;color:var(--ink);font-weight:800}
@@ -401,6 +403,7 @@ footer p{margin:6px 0 0;font-size:13.5px;line-height:1.65;max-width:520px}
     <div class="conn-note" id="connNote" role="status"></div>
     <p class="result-meta" id="resultMeta">Loading tracks from the shared library…</p>
     <div class="grid" id="grid"></div>
+    <div class="load-more" id="loadMoreWrap"><button type="button" class="btn btn-outline" id="loadMoreBtn"></button></div>
     <div class="empty" id="emptyLibrary">
       <strong>No tracks yet — nice and quiet.</strong><br>
       No tracks have been shared so far. Build a track in PolyTrack, export its code, and yours can be the first one in the library.
@@ -880,6 +883,7 @@ function callRpc(rpcName, trackId){
   });
 }
 var state={diff:'all',cat:'all',q:'',sort:'copies'};
+var PAGE_SIZE=12, visibleCount=PAGE_SIZE, lastFilterSig='';
 var heroPickId=null;
 var heroDiff='all';
 var diffRank={Easy:1,Medium:2,Hard:3,Expert:4,Impossible:5};
@@ -910,18 +914,24 @@ function render(){
   if(state.sort==='az') list.sort(function(a,b){return a.title.localeCompare(b.title)});
   if(state.sort==='easiest') list.sort(function(a,b){return diffRank[a.diff]-diffRank[b.diff]||b.copies-a.copies});
   if(state.sort==='hardest') list.sort(function(a,b){return diffRank[b.diff]-diffRank[a.diff]||b.copies-a.copies});
+  var filterSig=[state.diff,state.cat,state.q,state.sort].join('|');
+  if(filterSig!==lastFilterSig){ lastFilterSig=filterSig; visibleCount=PAGE_SIZE; }
+  var shown=list.slice(0,visibleCount);
   var grid=document.getElementById('grid');
   if(isLoadingTracks){
     document.getElementById('resultMeta').textContent='Loading tracks from the shared library…';
   } else if(!supabaseOK && TRACKS.length===0){
     document.getElementById('resultMeta').textContent='Track library couldn\u2019t load — see the note above. The rest of the page is still available.';
   } else {
-    document.getElementById('resultMeta').textContent='Showing '+list.length+' of '+TRACKS.length+' tracks'+(state.diff!=='all'?' • '+state.diff:'')+(state.cat!=='all'?' • '+state.cat:'');
+    document.getElementById('resultMeta').textContent='Showing '+shown.length+' of '+list.length+' tracks'+(state.diff!=='all'?' • '+state.diff:'')+(state.cat!=='all'?' • '+state.cat:'');
   }
   document.getElementById('emptyLibrary').classList.toggle('show', !isLoadingTracks && supabaseOK && TRACKS.length===0);
   document.getElementById('emptySearch').classList.toggle('show', TRACKS.length>0 && list.length===0);
   document.getElementById('statTracks').textContent=TRACKS.length;
-  grid.innerHTML=list.map(function(t){
+  var moreWrap=document.getElementById('loadMoreWrap'), moreBtn=document.getElementById('loadMoreBtn');
+  var remaining=list.length-shown.length;
+  if(moreWrap){ moreWrap.classList.toggle('show', remaining>0); if(moreBtn) moreBtn.textContent='Show more tracks ('+remaining+' left)'; }
+  grid.innerHTML=shown.map(function(t){
     var isLiked=!!liked[t.id];
     var isReported=!!reported[t.id];
     var mine=isOwner(t);
@@ -1022,6 +1032,7 @@ document.getElementById('deleteConfirmBtn').addEventListener('click',function(){
     errBox.textContent='Couldn’t delete that track. You can only delete tracks you own, and you need to be signed in. If sign-in just started, this track may not have an owner set yet.'; errBox.classList.add('show');
   });
 });
+document.getElementById('loadMoreBtn').addEventListener('click',function(){ visibleCount+=PAGE_SIZE; render(); });
 document.getElementById('searchInput').addEventListener('input',function(e){ state.q=e.target.value.trim().toLowerCase(); render(); });
 document.getElementById('sortSelect').addEventListener('change',function(e){ state.sort=e.target.value; render(); });
 document.getElementById('catSelect').addEventListener('change',function(e){ state.cat=e.target.value; render(); });
@@ -1123,7 +1134,8 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
   var difficulty=document.getElementById('fDiff').value;
   var category=document.getElementById('fCat').value;
   var description=document.getElementById('fDesc').value.trim();
-  ensureFreshSession().then(function(){
+  ensureFreshSession().then(function(sessionOK){
+    if(isEditing && !sessionOK){ var ae=new Error('auth expired'); ae.authExpired=true; throw ae; }
     return uploadPendingImage().catch(function(err){ if(window.console && console.warn) console.warn('Image upload failed, continuing without new picture', err); return null; });
   }).then(function(newImagePath){
     var imagePath;
@@ -1132,8 +1144,11 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
     else imagePath=null;
     if(isEditing){
       var patch={title:title,author:author,code:code,difficulty:difficulty,category:category,description:description,image_path:imagePath};
-      return fetch(SUPABASE_URL+'/rest/v1/tracks?id=eq.'+encodeURIComponent(editingTrackId),{method:'PATCH',headers:authHeaders({'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify(patch)}).then(function(res){
-        if(res.ok) return {ok:true,editing:true};
+      return fetch(SUPABASE_URL+'/rest/v1/tracks?id=eq.'+encodeURIComponent(editingTrackId),{method:'PATCH',headers:authHeaders({'Content-Type':'application/json','Prefer':'return=representation'}),body:JSON.stringify(patch)}).then(function(res){
+        if(res.ok) return res.json().then(function(rows){
+          if(Array.isArray(rows) && rows.length===0) return {ok:false,status:403,body:null,raw:'',editing:true};
+          return {ok:true,editing:true};
+        }).catch(function(){ return {ok:true,editing:true}; });
         return res.text().then(function(txt){ var parsed=null; try{parsed=JSON.parse(txt);}catch(e){} return {ok:false,status:res.status,body:parsed,raw:txt,editing:true}; });
       });
     } else {
@@ -1178,6 +1193,7 @@ document.getElementById('submitForm').addEventListener('submit',function(e){
   }).catch(function(err){
     if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent=originalBtnText; }
     if(window.console && console.warn) console.warn('Submit/save failed', err);
+    if(err && err.authExpired){ reject('Your changes weren’t saved because your sign-in expired. Sign in again with the same email and password you used to share this track, then press Save changes.'); return; }
     reject('Couldn’t reach the shared library. Check your connection and try again.');
   });
 });
